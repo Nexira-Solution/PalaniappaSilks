@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2, Printer, Search, X, ArrowLeft, Minus } from 'lucide-react';
 
 // brand palette (same as AdminShell)
-const INK = '#24052F', SOFT = '#6E5A7C', PURPLE = '#4B087A', GOLD = '#F7B900', LINE = '#D9B4E8', WASH = '#F6EAF9';
+const INK = '#24052F', SOFT = '#6E5159', PURPLE = '#9A0024', GOLD = '#F7B900', LINE = '#E8C3CC', WASH = '#FBF0F2';
 
 const money = (n) => '₹' + (Number(n) || 0).toLocaleString('en-IN');
 const date = (d) => new Date(d).toLocaleDateString('en-IN');
-const inp = 'w-full min-w-0 rounded border bg-white px-3 py-2.5 text-sm outline-none focus:border-[#4B087A]';
+const inp = 'w-full min-w-0 rounded border bg-white px-3 py-2.5 text-sm outline-none focus:border-[#9A0024]';
 const btnMain = 'rounded px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50';
 const btnGhost = 'inline-flex items-center gap-1.5 rounded border bg-white px-3 py-2 text-sm';
 
@@ -164,7 +164,7 @@ function InvoiceView({ inv, onEdit, onVoid }) {
       <div id="invoice" className="rounded-lg border bg-white p-4 text-black sm:p-8" style={{ borderColor: LINE }}>
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
           <div>
-            <p className="text-lg font-bold" style={{ color: PURPLE }}>Purple Queen</p>
+            <p className="text-lg font-bold" style={{ color: PURPLE }}>{process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS'}</p>
             <h2 className="mt-2 text-xl font-bold">INVOICE</h2>
             <p className="break-all text-sm">{inv.invoiceNumber}</p>
             <p className="text-sm text-gray-600">{date(inv.createdAt)}</p>
@@ -474,7 +474,7 @@ function ProductPicker({ onAdd, onClose }) {
   const [picks, setPicks] = useState({}); // "color|size" -> { color, size, qty, stock }
 
   useEffect(() => {
-    fetch('/api/admin/invoices?categories=1').then((r) => (r.ok ? r.json() : [])).then(setCats).catch(() => {});
+    fetch('/api/admin/invoices?categories=1').then((r) => (r.ok ? r.json() : [])).then(setCats).catch(() => { });
   }, []);
 
   const fetchPage = async (skip, replace) => {
@@ -682,7 +682,7 @@ function Stepper({ value, onChange, max = Infinity, min = 1, disabled }) {
       <button type="button" disabled={disabled || v <= min} onClick={() => onChange(Math.max(min, v - 1))} className={btn} style={{ borderColor: LINE }} aria-label="Decrease"><Minus size={16} /></button>
       <input type="number" inputMode="numeric" min={min} value={value} disabled={disabled}
         onChange={(e) => onChange(e.target.value === '' ? '' : Math.max(min, Math.min(max, parseInt(e.target.value) || 0)))}
-        className="h-9 w-14 rounded border text-center text-sm outline-none focus:border-[#4B087A]" style={{ borderColor: LINE }} />
+        className="h-9 w-14 rounded border text-center text-sm outline-none focus:border-[#9A0024]" style={{ borderColor: LINE }} />
       <button type="button" disabled={disabled || v >= max} onClick={() => onChange(Math.min(max, v + 1))} className={btn} style={{ borderColor: LINE }} aria-label="Increase"><Plus size={16} /></button>
     </div>
   );

@@ -34,10 +34,23 @@ export async function POST(req) {
   }
 
   await dbConnect();
-  const admin = await Admin.findOne({ email: email.toLowerCase().trim() });
+  const cleanEmail = email.toLowerCase().trim();
+  let admin = await Admin.findOne({ email: cleanEmail });
 
   // Always run bcrypt, whether or not the account exists.
-  const ok = await bcrypt.compare(password, admin ? admin.passwordHash : DUMMY_HASH);
+  let ok = await bcrypt.compare(password, admin ? admin.passwordHash : DUMMY_HASH);
+
+  // If the Admin collection is completely empty, bootstrap the initial owner
+  // from .env (ADMIN_EMAIL / ADMIN_PASSWORD) so fresh setups can sign in.
+  if (!admin && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const envEmail = process.env.ADMIN_EMAIL.toLowerCase().trim();
+    const totalAdmins = await Admin.countDocuments();
+    if (totalAdmins === 0 && cleanEmail === envEmail && password === process.env.ADMIN_PASSWORD) {
+      const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+      admin = await Admin.create({ name: 'Admin', email: envEmail, passwordHash, role: 'owner' });
+      ok = true;
+    }
+  }
 
   if (!admin) return fail();
 

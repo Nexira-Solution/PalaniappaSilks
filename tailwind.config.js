@@ -1,3 +1,6 @@
+// 
+
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -11,33 +14,34 @@ module.exports = {
       },
       keyframes: {
         marquee: {
-          '0%':   { transform: 'translateX(0%)' },
+          '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
         },
       },
       colors: {
-        // Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+        // Palaniappa Silks - Royal Maroon & Gold Palette
         brand: {
-          // New names (use these going forward)
-          purple: '#4B087A',       // primary brand color (headings, prices, links)
-          purpledark: '#36055A',   // darker purple, for hovers (derived)
-          gold: '#F7B900',         // buttons and premium details
-          golddark: '#D9A000',     // darker gold, for button hovers (derived)
-          ivory: '#FFF5E8',        // page background
-          lavender: '#D9B4E8',     // borders, soft fills
-          ink: '#24052F',          // text, dark sections
+          // Primary brand colors
+          maroon: '#9A0024',       // Primary brand (headings, prices, links)
+          maroondark: '#650018',   // Dark maroon (hover, active states)
+          gold: '#F7B900',         // Gold (buttons, premium details)
+          golddark: '#D9A000',     // Dark gold (button hover)
+          ivory: '#FFF5E8',        // Warm ivory background
+          rose: '#B33A54',         // Soft maroon highlight
+          roseLight: '#E8C3CC',    // Light rose borders and fills
+          ink: '#24052F',          // Dark text
 
-          // Legacy names: kept so existing classes like bg-brand-magenta keep working.
-          // They now resolve to the new palette.
-          teal: '#4B087A',         // was teal primary -> purple
-          tealdark: '#36055A',     // was dark teal hover -> dark purple
-          cream: '#FFF5E8',        // was cream background -> ivory
-          sand: '#D9B4E8',         // was sand borders -> lavender
-          magenta: '#4B087A',      // primary -> purple
-          rose: '#6B1FA0',         // lighter purple hover (derived)
-          pink: '#F7B900',         // accent -> gold
-          green: '#8E4FB8',        // mid purple highlight (derived)
-          deepgreen: '#4B087A'     // -> purple
+          // Legacy names - preserved for existing components
+          purple: '#9A0024',
+          purpledark: '#650018',
+          teal: '#9A0024',
+          tealdark: '#650018',
+          cream: '#FFF5E8',
+          sand: '#E8C3CC',
+          magenta: '#9A0024',
+          pink: '#F7B900',
+          green: '#7A1835',
+          deepgreen: '#650018',
         }
       },
       fontFamily: {
@@ -45,7 +49,7 @@ module.exports = {
         body: ['var(--font-body)']
       },
       boxShadow: {
-        soft: '0 8px 30px -8px rgba(75,8,122,0.18)'
+        soft: '0 8px 30px -8px rgba(154,0,36,0.18)'
       },
       borderRadius: {
         xl2: '1.25rem'

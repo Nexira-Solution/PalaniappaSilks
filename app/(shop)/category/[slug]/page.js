@@ -175,7 +175,7 @@ export default async function CategoryPage({ params, searchParams }) {
               prefetch={false}
               className="flex-shrink-0 w-28 flex flex-col items-center gap-2 group"
             >
-              <div className="w-24 h-24 rounded-full overflow-hidden bg-pink-50 border border-neutral-100">
+              <div className="w-24 h-24 rounded-full overflow-hidden bg-[#FBF0F2] border border-[#E8C3CC]">
                 {sub.image && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img

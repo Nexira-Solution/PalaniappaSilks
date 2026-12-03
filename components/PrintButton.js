@@ -1,6 +1,6 @@
 'use client';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 const GOLD = '#F7B900'; // buttons
 const INK = '#24052F';  // deep purple text on gold
 

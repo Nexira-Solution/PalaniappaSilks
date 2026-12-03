@@ -2,11 +2,11 @@
 
 // Same purple / gold / ivory tokens as the product page.
 const INK = '#24052F';
-const INK_SOFT = '#7A6685';
-const PURPLE = '#4B087A';
-const LINE = '#D9B4E8';
+const INK_SOFT = '#7A5B63';
+const PURPLE = '#9A0024';
+const LINE = '#E8C3CC';
 const PAPER = '#FFF5E8';
-const WASH = '#F3E6F8';
+const WASH = '#F9EBEF';
 
 // groups: product.optionGroups
 // picks:  { [groupName]: choiceLabel }

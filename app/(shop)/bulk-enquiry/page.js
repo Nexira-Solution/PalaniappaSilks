@@ -4,17 +4,17 @@ import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 
 const GOLD = '#F7B900';       // buttons and premium details
-const PURPLE = '#4B087A';     // royal purple (headings, focus)
+const PURPLE = '#9A0024';     // royal purple (headings, focus)
 const INK = '#24052F';        // deep plum text
-const INK_SOFT = '#7A6685';   // muted plum-gray
-const LINE = '#D9B4E8';       // lavender borders
+const INK_SOFT = '#7A5B63';   // muted plum-gray
+const LINE = '#E8C3CC';       // lavender borders
 
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP || '919791368249';
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP || '919487621526';
 
 const FALLBACK_PRODUCTS = ['Kurtis', 'Nighties', 'Innerwear', 'Other'];
 
 const inputClass =
-  'w-full px-4 py-3 text-sm bg-transparent outline-none transition-colors focus:border-[#4B087A]';
+  'w-full px-4 py-3 text-sm bg-transparent outline-none transition-colors focus:border-[#9A0024]';
 
 const inputStyle = { color: INK, border: `1px solid ${LINE}` };
 
@@ -217,7 +217,7 @@ export default function BulkEnquiryPage() {
           <label className="flex items-start gap-2.5 text-[13px] cursor-pointer" style={{ color: INK }}>
             <input
               type="checkbox"
-              className="mt-0.5 w-4 h-4 accent-[#4B087A] shrink-0"
+              className="mt-0.5 w-4 h-4 accent-[#9A0024] shrink-0"
               checked={form.agree}
               onChange={(e) => update('agree', e.target.checked)}
             />

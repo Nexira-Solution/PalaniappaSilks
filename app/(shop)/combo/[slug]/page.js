@@ -7,14 +7,14 @@ import ColorPackSelector from '@/components/ColorPackSelector';
 import ComboImageGallery from '@/components/ComboImageGallery';
 import { Package, Tag, CheckCircle2, RotateCcw, Shield } from 'lucide-react';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
+// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold) - name kept so other components don't break
-const PEACH_LIGHT = '#F3E6F8';  // accent background (light lavender)
-const LINE = '#D9B4E8';         // borders (lavender)
+const PEACH_LIGHT = '#F9EBEF';  // accent background (light lavender)
+const LINE = '#E8C3CC';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // savings / success / badges (royal purple)
+const PURPLE = '#9A0024';       // savings / success / badges (royal purple)
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default async function ComboPage({ params }) {

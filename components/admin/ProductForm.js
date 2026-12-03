@@ -13,15 +13,15 @@ import { formatINR } from '@/lib/utils';
 import { NO_SIZE } from '@/lib/noSize';
 
 // Design tokens: same royal purple / gold / ivory system as the rest of the site.
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 const INK = '#24052F';          // deep purple for text
-const INK_SOFT = '#6E5A7C';     // muted purple-grey for labels and hints
-const PURPLE = '#4B087A';       // royal purple: headings, focus, outlines, checkboxes
+const INK_SOFT = '#6E5159';     // muted purple-grey for labels and hints
+const PURPLE = '#9A0024';       // royal purple: headings, focus, outlines, checkboxes
 const GOLD = '#F7B900';         // primary submit button
-const WASH = '#F6EAF9';         // light lavender tint for upload tiles
-const LINE = '#D9B4E8';         // soft lavender borders
+const WASH = '#FBF0F2';         // light lavender tint for upload tiles
+const LINE = '#E8C3CC';         // soft lavender borders
 const PAPER = '#FFF5E8';        // ivory background
-const DISABLED_BG = '#EEE2F2';  // read-only / disabled field fill
+const DISABLED_BG = '#F5E3E7';  // read-only / disabled field fill
 
 function emptySize() {
   // price '' = "use the variant price"
@@ -31,7 +31,7 @@ function emptySize() {
 function emptyVariant() {
   return {
     color: '',
-    colorHex: '#4B087A',
+    colorHex: '#9A0024',
     images: [''],
     price: '',
     compareAtPrice: '',

@@ -5,13 +5,13 @@ import Settings from '@/models/Settings';
 import { formatINR } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
+// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold) - used for the total's divider
-const LINE = '#D9B4E8';         // borders (lavender)
+const LINE = '#E8C3CC';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // royal purple (labels, discount, total)
+const PURPLE = '#9A0024';       // royal purple (labels, discount, total)
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default async function InvoicePage({ params }) {
@@ -28,10 +28,10 @@ export default async function InvoicePage({ params }) {
       <div className="flex justify-between items-start pb-5 mb-6" style={{ borderBottom: `1px solid ${LINE}` }}>
         <div>
           <h1 className="text-[22px]" style={{ fontFamily: FONT_SERIF, color: INK }}>
-            {settings?.storeName || 'Purple Queen'}
+            {settings?.storeName || process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS'}
           </h1>
-          <p className="text-sm mt-1" style={{ color: INK_SOFT }}>{settings?.address || 'Tamil Nadu'}</p>
-          <p className="text-sm" style={{ color: INK_SOFT }}>WhatsApp: +{settings?.whatsapp}</p>
+          <p className="text-sm mt-1" style={{ color: INK_SOFT }}>{settings?.address || 'P.E.PALANIAPPA MUDALIAR & SONS, 39, Mariamman Kovil Street, Kolathur, Tamil Nadu - 636303, India'}</p>
+          <p className="text-sm" style={{ color: INK_SOFT }}>WhatsApp: +{settings?.whatsapp || '919487621526'}</p>
         </div>
         <div className="text-right">
           <h2 className="text-[11px] font-medium uppercase tracking-[0.18em]" style={{ color: PURPLE }}>Invoice</h2>
@@ -102,7 +102,7 @@ export default async function InvoicePage({ params }) {
       </div>
 
       <p className="text-center text-xs mt-12" style={{ color: INK_SOFT }}>
-        Thank you for shopping with {settings?.storeName || 'Purple Queen'}
+        Thank you for shopping with {settings?.storeName || process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS'}
       </p>
 
       <div className="mt-6">

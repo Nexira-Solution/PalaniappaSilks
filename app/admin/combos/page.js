@@ -386,7 +386,7 @@ export default function AdminCombosPage() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="font-medium text-sm">{c.name}</p>
                   {c.type === 'color-pack' && (
-                    <span className="text-[10px] bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded-full">Color Pack</span>
+                    <span className="text-[10px] bg-[#F9EBEF] text-[#9A0024] px-1.5 py-0.5 rounded-full">Color Pack</span>
                   )}
                   {pieceLabel && (
                     <span className="text-[10px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded-full">{pieceLabel}</span>

@@ -4,13 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Play, Instagram } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const PURPLE = '#4B087A';     // royal purple: title, play icon, links
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
+const PURPLE = '#9A0024';     // royal purple: title, play icon, links
 const GOLD = '#F7B900';       // premium details
 const INK = '#24052F';        // deep purple for text
-const INK_FAINT = '#6E5A7C';  // muted purple-grey for secondary text
-const HAIRLINE = '#D9B4E8';   // soft lavender borders
-const WASH = '#F6EAF9';       // thumbnail placeholder (light lavender tint)
+const INK_FAINT = '#6E5159';  // muted purple-grey for secondary text
+const HAIRLINE = '#E8C3CC';   // soft lavender borders
+const WASH = '#FBF0F2';       // thumbnail placeholder (light lavender tint)
 const PAPER = '#FFF5E8';      // ivory background
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
@@ -46,7 +46,7 @@ export default function ReelsSection({ reels }) {
           </div>
 
           <a
-            href="https://instagram.com/ssrkcollections"
+            href="https://www.instagram.com/palaniappa_silks_kolathur?fqnt=MXA1OGpyYW8xeTRvcg=="
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 mt-5 text-[12px] tracking-[1.5px] uppercase transition-colors hover:opacity-70"

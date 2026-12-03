@@ -5,14 +5,14 @@ import { Check, X, Undo2 } from 'lucide-react';
 
 // Same tokens as AdminShell
 const INK = '#24052F';       // deep plum text
-const INK_SOFT = '#7A6685';  // muted plum-gray secondary text
-const PURPLE = '#4B087A';    // royal purple (primary)
+const INK_SOFT = '#7A5B63';  // muted plum-gray secondary text
+const PURPLE = '#9A0024';    // royal purple (primary)
 const GOLD = '#F7B900';      // buttons and premium details
-const LINE = '#D9B4E8';      // lavender borders
+const LINE = '#E8C3CC';      // lavender borders
 const PAPER = '#FFF5E8';     // ivory
 
 const RISK = {
-  low: { label: 'Low risk', bg: '#EFE0F7', fg: PURPLE },
+  low: { label: 'Low risk', bg: '#F5E3E7', fg: PURPLE },
   medium: { label: 'Medium risk', bg: '#FFF0C2', fg: '#7A5A00' },
   high: { label: 'High risk', bg: '#F7DEDB', fg: '#A33' },
 };

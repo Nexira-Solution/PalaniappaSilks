@@ -102,6 +102,16 @@ export default function AdminSettingsPage() {
           <label className="text-sm font-medium">Store Name</label>
           <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" value={form.storeName || ''} onChange={(e) => setForm({ ...form, storeName: e.target.value })} />
         </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className="text-sm font-medium">Logo Path / URL</label>
+            <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" placeholder="/logo.png" value={form.logo || ''} onChange={(e) => setForm({ ...form, logo: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-sm font-medium">Favicon Path / URL</label>
+            <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" placeholder="/favicon.png" value={form.favicon || ''} onChange={(e) => setForm({ ...form, favicon: e.target.value })} />
+          </div>
+        </div>
         <div>
           <label className="text-sm font-medium">WhatsApp Number (with country code)</label>
           <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" value={form.whatsapp || ''} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />

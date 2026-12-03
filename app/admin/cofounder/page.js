@@ -9,11 +9,11 @@ import ProposalCard from './ProposalCard';
 
 // Same tokens as AdminShell
 const INK = '#24052F';       // deep plum text
-const INK_SOFT = '#7A6685';  // muted plum-gray secondary text
-const PURPLE = '#4B087A';    // royal purple (primary)
+const INK_SOFT = '#7A5B63';  // muted plum-gray secondary text
+const PURPLE = '#9A0024';    // royal purple (primary)
 const GOLD = '#F7B900';      // buttons and premium details
-const WASH = '#F3E6F8';      // very light lavender fill
-const LINE = '#D9B4E8';      // lavender borders
+const WASH = '#F9EBEF';      // very light lavender fill
+const LINE = '#E8C3CC';      // lavender borders
 const PAPER = '#FFF5E8';     // ivory
 
 const LANGS = [

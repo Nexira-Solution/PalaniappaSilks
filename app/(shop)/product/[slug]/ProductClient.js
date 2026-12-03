@@ -24,15 +24,15 @@ const Lightbox = dynamic(() => import('@/components/Lightbox'), { ssr: false });
 const ImageZoomModal = dynamic(() => import('@/components/ImageZoomModal'), { ssr: false });
 
 // Design tokens: purple / gold / ivory system.
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
+// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold) - stars, dots, rings, icons, buttons
-const PEACH_WASH = '#F3E6F8';   // light lavender tint (image placeholder, badges)
-const LINE = '#D9B4E8';         // borders (lavender)
+const PEACH_WASH = '#F9EBEF';   // light lavender tint (image placeholder, badges)
+const LINE = '#E8C3CC';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const NEUTRAL = '#A894B3';      // strike-through prices, quiet text
-const PURPLE = '#4B087A';       // royal purple (labels, discount, outline buttons)
+const NEUTRAL = '#A88B92';      // strike-through prices, quiet text
+const PURPLE = '#9A0024';       // royal purple (labels, discount, outline buttons)
 const GOLD_DARK = '#8A6500';    // darker gold for readable warning text
 
 // Gallery auto-advance. Off by default: with autoplay every visitor downloads
@@ -373,7 +373,7 @@ export default function ProductClient({ data }) {
                     style={{ background: 'rgba(255,245,232,0.95)', outlineColor: PEACH }}
                     aria-label="Previous image"
                   >
-                    <ChevronLeft size={20} strokeWidth={2} className="transition-colors group-hover:text-[#4B087A] group-active:text-[#4B087A]" style={{ color: INK }} />
+                    <ChevronLeft size={20} strokeWidth={2} className="transition-colors group-hover:text-[#9A0024] group-active:text-[#9A0024]" style={{ color: INK }} />
                   </button>
                   <button
                     onClick={nextImage}
@@ -381,7 +381,7 @@ export default function ProductClient({ data }) {
                     style={{ background: 'rgba(255,245,232,0.95)', outlineColor: PEACH }}
                     aria-label="Next image"
                   >
-                    <ChevronRight size={20} strokeWidth={2} className="transition-colors group-hover:text-[#4B087A] group-active:text-[#4B087A]" style={{ color: INK }} />
+                    <ChevronRight size={20} strokeWidth={2} className="transition-colors group-hover:text-[#9A0024] group-active:text-[#9A0024]" style={{ color: INK }} />
                   </button>
 
                   <div

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Instagram, Facebook, Youtube } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 // Keep in sync with Footer.
 const ACCENT = '#F7B900';
 const TEXT = '#FFF5E8';
@@ -19,7 +19,7 @@ const SOCIAL_ICONS = {
   youtube: Youtube,
 };
 
-// Formats an Indian number for display: 9791368249 or 919791368249 -> +91 97913 68249
+// Formats an Indian number for display: 9487621526 or 919487621526 -> +91 94876 21526
 function formatPhone(num = '') {
   const digits = String(num).replace(/\D/g, '');
   const local = digits.length > 10 ? digits.slice(-10) : digits;

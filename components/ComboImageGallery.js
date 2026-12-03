@@ -4,9 +4,9 @@ import { useRef, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 const GOLD = '#F7B900';                          // premium details
-const PURPLE = '#4B087A';                        // royal purple, arrow icons
+const PURPLE = '#9A0024';                        // royal purple, arrow icons
 const IVORY_GLASS = 'rgba(255,245,232,0.9)';     // translucent ivory for arrow buttons
 const IVORY_DOT = 'rgba(255,245,232,0.85)';      // inactive dots
 

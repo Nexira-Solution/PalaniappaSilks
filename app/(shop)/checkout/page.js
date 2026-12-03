@@ -8,17 +8,17 @@ import { useCart, cartKey, formatSelections } from '@/components/CartContext';
 import { formatINR } from '@/lib/utils';
 import { INDIAN_STATES } from '@/lib/indianStates';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 const INK = '#24052F';           // deep plum text
-const INK_SOFT = '#7A6685';      // muted plum-gray
-const PURPLE = '#4B087A';        // royal purple (headings, prices, links)
+const INK_SOFT = '#7A5B63';      // muted plum-gray
+const PURPLE = '#9A0024';        // royal purple (headings, prices, links)
 const GOLD = '#F7B900';          // main buttons
-const WASH = '#F3E6F8';          // very light lavender fill
-const LINE = '#D9B4E8';          // lavender borders
+const WASH = '#F9EBEF';          // very light lavender fill
+const LINE = '#E8C3CC';          // lavender borders
 const PAPER = '#FFF5E8';         // ivory
 const RUST = '#B0503A';          // kept as-is: errors need to read as warnings
 const RUST_WASH = '#FBEAE6';
-const PURPLE_DISABLED = '#B9A0C9'; // muted purple for the disabled Apply button
+const PURPLE_DISABLED = '#CFA3AE'; // muted purple for the disabled Apply button
 const GOLD_DISABLED = '#EBD9A0';   // muted gold for the disabled submit button
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
@@ -321,10 +321,11 @@ export default function CheckoutPage() {
           key: orderData.keyId,
           amount: orderData.order.amount,
           currency: 'INR',
-          name: 'Purple Queen',
+          name: process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS',
+          image: '/logo.png?v=2',
           order_id: orderData.order.id,
           prefill: { name: form.name, contact: form.phone, email: form.email },
-          theme: { color: '#4B087A' },
+          theme: { color: '#9A0024' },
           handler: async function (response) {
             // Fast path — if this fails or never runs, the webhook creates
             // the same order server-side. /api/orders is idempotent on

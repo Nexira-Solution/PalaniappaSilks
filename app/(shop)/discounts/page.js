@@ -13,8 +13,8 @@ export const metadata = {
   description: 'Products on offer right now.',
 };
 
-const PURPLE = '#4B087A';
-const INK_FAINT = '#7A6685';
+const PURPLE = '#9A0024';
+const INK_FAINT = '#7A5B63';
 const PAPER = '#FFF5E8';
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 

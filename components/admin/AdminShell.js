@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -10,35 +11,42 @@ import {
 } from 'lucide-react';
 
 // Design tokens: same royal purple / gold / ivory system as the rest of the site.
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 const INK = '#24052F';        // deep purple for text
-const INK_SOFT = '#6E5A7C';   // muted purple-grey for secondary text
-const PURPLE = '#4B087A';     // royal purple: brand name, active nav item
+const INK_SOFT = '#6E5159';   // muted purple-grey for secondary text
+const PURPLE = '#9A0024';     // royal purple: brand name, active nav item
 const GOLD = '#F7B900';       // active item accent
-const WASH = '#F6EAF9';       // hover fill (light lavender tint)
-const LINE = '#D9B4E8';       // soft lavender borders
+const WASH = '#FBF0F2';       // hover fill (light lavender tint)
+const LINE = '#E8C3CC';       // soft lavender borders
 const PAPER = '#FFF5E8';      // ivory background
 
 const NAV = [
-  { href: '/admin',            label: 'Dashboard',       icon: LayoutDashboard },
-  { href: '/admin/products',   label: 'Products',        icon: Package },
-  { href: '/admin/discounts',  label: 'Discounts',       icon: Percent },
-  { href: '/admin/categories', label: 'Categories',      icon: ListTree },
-  { href: '/admin/orders',     label: 'Orders',          icon: ShoppingCart },
-  { href: '/admin/invoices',   label: 'Invoices',        icon: Receipt },
-  { href: '/admin/inventory',  label: 'Inventory',       icon: Boxes },
-  { href: '/admin/notify',     label: 'Notify Requests', icon: BellRing },
-  { href: '/admin/combos',     label: 'Combo Offers',    icon: Layers },
-  { href: '/admin/banners',    label: 'Banners',         icon: ImageIcon },
-  { href: '/admin/reels',      label: 'Shop by Reels',   icon: Clapperboard },
-  { href: '/admin/reviews',    label: 'Reviews',         icon: Star },
-  { href: '/admin/coupons',    label: 'Coupons',         icon: Ticket },
-  { href: '/admin/reports',    label: 'Sales Reports',   icon: FileBarChart },
-  { href: '/admin/cofounder',  label: 'AI Cofounder',    icon: Sparkles },
-  { href: '/admin/settings',   label: 'Settings',        icon: SettingsIcon },
+  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/products', label: 'Products', icon: Package },
+  { href: '/admin/discounts', label: 'Discounts', icon: Percent },
+  { href: '/admin/categories', label: 'Categories', icon: ListTree },
+  { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
+  { href: '/admin/invoices', label: 'Invoices', icon: Receipt },
+  { href: '/admin/inventory', label: 'Inventory', icon: Boxes },
+  { href: '/admin/notify', label: 'Notify Requests', icon: BellRing },
+  { href: '/admin/combos', label: 'Combo Offers', icon: Layers },
+  { href: '/admin/banners', label: 'Banners', icon: ImageIcon },
+  { href: '/admin/reels', label: 'Shop by Reels', icon: Clapperboard },
+  { href: '/admin/reviews', label: 'Reviews', icon: Star },
+  { href: '/admin/coupons', label: 'Coupons', icon: Ticket },
+  { href: '/admin/reports', label: 'Sales Reports', icon: FileBarChart },
+  { href: '/admin/cofounder', label: 'AI Cofounder', icon: Sparkles },
+  { href: '/admin/settings', label: 'Settings', icon: SettingsIcon },
 ];
 
-export default function AdminShell({ admin, children }) {
+const DEFAULT_STORE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS';
+
+export default function AdminShell({
+  admin,
+  logo = '/logo.png?v=2',
+  storeName = DEFAULT_STORE_NAME,
+  children,
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -61,9 +69,8 @@ export default function AdminShell({ admin, children }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static z-50 inset-y-0 left-0 w-64 transform transition-transform lg:translate-x-0 ${
-          open ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed lg:sticky lg:top-0 lg:h-screen z-50 inset-y-0 left-0 w-64 flex flex-col transform transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'
+          }`}
         style={{
           background: PAPER,
           borderRight: `1px solid ${LINE}`,
@@ -71,22 +78,27 @@ export default function AdminShell({ admin, children }) {
       >
         {/* Sidebar header */}
         <div
-          className="flex items-center justify-between px-5 py-4"
+          className="relative flex flex-col items-center justify-center px-5 py-4 text-center shrink-0"
           style={{ borderBottom: `1px solid ${LINE}` }}
         >
-          <div className="flex flex-col leading-tight">
-            <span className="font-medium text-base" style={{ color: PURPLE }}>
-              Purple Queen
-            </span>
-            <span
-              className="text-[10px] tracking-widest uppercase mt-0.5"
-              style={{ color: INK_SOFT }}
-            >
-              Admin Panel
-            </span>
-          </div>
+          <Link href="/admin" className="inline-flex items-center justify-center">
+            <Image
+              src={logo || '/logo.png?v=2'}
+              alt={storeName}
+              width={180}
+              height={60}
+              className="h-12 w-auto object-contain"
+              priority
+            />
+          </Link>
+          <span
+            className="text-[10px] tracking-[0.2em] uppercase mt-1"
+            style={{ color: INK_SOFT }}
+          >
+            Admin Panel
+          </span>
           <button
-            className="lg:hidden"
+            className="lg:hidden absolute right-4 top-4 p-1"
             onClick={() => setOpen(false)}
             style={{ color: INK_SOFT }}
             aria-label="Close menu"
@@ -96,7 +108,7 @@ export default function AdminShell({ admin, children }) {
         </div>
 
         {/* Nav links */}
-        <nav className="p-3 space-y-0.5 overflow-y-auto h-[calc(100vh-65px)]">
+        <nav className="flex-1 min-h-0 p-3 space-y-0.5 overflow-y-auto">
           {NAV.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || (href !== '/admin' && pathname.startsWith(href));
             return (
@@ -166,9 +178,19 @@ export default function AdminShell({ admin, children }) {
           <button onClick={() => setOpen(true)} style={{ color: INK }} aria-label="Open menu">
             <Menu size={22} />
           </button>
-          <span className="font-medium text-base" style={{ color: PURPLE }}>
-            Purple Queen Admin
-          </span>
+          <Link href="/admin" className="flex items-center gap-2">
+            <Image
+              src={logo || '/logo.png?v=2'}
+              alt={storeName}
+              width={120}
+              height={40}
+              className="h-8 w-auto object-contain"
+              priority
+            />
+            <span className="text-[11px] uppercase tracking-wider font-medium" style={{ color: INK_SOFT }}>
+              Admin
+            </span>
+          </Link>
         </header>
 
         <main className="p-4 sm:p-6 max-w-6xl" style={{ color: INK }}>{children}</main>

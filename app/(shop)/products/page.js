@@ -47,8 +47,10 @@ const getProducts = unstable_cache(
   { revalidate: 600, tags: ['products'] }
 );
 
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS';
+
 export const metadata = {
-  title: 'All Products | Purple Queen',
+  title: `All Products | ${SITE_NAME}`,
 };
 
 export default async function ProductsPage({ searchParams }) {
@@ -62,7 +64,7 @@ export default async function ProductsPage({ searchParams }) {
   let total = 0;
   try {
     ({ cards, total } = await getProducts(sort, page));
-  } catch {}
+  } catch { }
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const pageHref = (n) => `/products?sort=${sort}&page=${n}`;

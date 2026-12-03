@@ -29,14 +29,14 @@ import { ArrowRight, Tag } from 'lucide-react';
 export const revalidate = 600;
 
 // Design tokens: shared purple / gold / ivory theme
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 // Keep in sync with Navbar and CouponMarquee.
-const PURPLE = '#4B087A';                        // primary brand / headings / prices
+const PURPLE = '#9A0024';                        // primary brand / headings / prices
 const INK = '#24052F';                           // primary text
-const INK_FAINT = '#7A6685';                     // secondary text
+const INK_FAINT = '#7A5B63';                     // secondary text
 const GOLD = '#F7B900';                          // buttons, badges, premium details
-const LAVENDER = '#D9B4E8';                      // hairlines, soft fills, placeholders
-const LAVENDER_SOFT = 'rgba(217, 180, 232, 0.35)'; // image placeholder background
+const LAVENDER = '#E8C3CC';                      // hairlines, soft fills, placeholders
+const LAVENDER_SOFT = 'rgba(232, 195, 204, 0.35)'; // image placeholder background
 const PAPER = '#FFF5E8';                         // page background (ivory)
 const HAIRLINE = LAVENDER;
 
@@ -239,7 +239,7 @@ export default async function HomePage() {
 
         <Link
           href="/products"
-          className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#F7B900] hover:bg-[#4B087A] text-[#24052F] hover:text-[#FFF5E8]"
+          className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#F7B900] hover:bg-[#9A0024] text-[#24052F] hover:text-[#FFF5E8]"
           style={{ fontFamily: FONT_SANS }}
         >
           Shop the collection
@@ -273,7 +273,7 @@ export default async function HomePage() {
 
             <Link
               href="/discounts"
-              className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#F7B900] hover:bg-[#4B087A] text-[#24052F] hover:text-[#FFF5E8]"
+              className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#F7B900] hover:bg-[#9A0024] text-[#24052F] hover:text-[#FFF5E8]"
               style={{ fontFamily: FONT_SANS }}
             >
               View all offers

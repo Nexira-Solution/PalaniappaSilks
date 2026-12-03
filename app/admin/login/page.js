@@ -1,22 +1,35 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
+// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
-const LINE = '#D9B4E8';         // borders (lavender)
+const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
+const LINE = '#E8C3CC';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // royal purple (brand name, focus border)
+const PURPLE = '#9A0024';       // royal purple (brand name, focus border)
 const GOLD = '#F7B900';         // button
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [logo, setLogo] = useState('/logo.png?v=2');
+  const [storeName, setStoreName] = useState(process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS');
   const router = useRouter();
+
+  useEffect(() => {
+    fetch('/api/admin/settings')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.settings?.logo) setLogo(d.settings.logo);
+        if (d?.settings?.storeName) setStoreName(d.settings.storeName);
+      })
+      .catch(() => {});
+  }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -40,9 +53,14 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: PAPER }}>
       <form onSubmit={submit} className="w-full max-w-[340px]">
         <div className="text-center mb-8">
-          <h1 className="text-xl font-medium" style={{ color: PURPLE }}>
-            Purple Queen
-          </h1>
+          <Image
+            src={logo || '/logo.png?v=2'}
+            alt={storeName}
+            width={180}
+            height={60}
+            className="h-12 w-auto object-contain mx-auto mb-2"
+            priority
+          />
           <p className="text-xs mt-1.5" style={{ color: INK_SOFT }}>Admin sign in</p>
         </div>
 

@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, CheckCircle2 } from 'lucide-react';
 
-const PURPLE = '#4B087A';
+const PURPLE = '#9A0024';
 const GOLD = '#F7B900';
 const INK = '#24052F';
-const INK_FAINT = '#6E5A7C';
+const INK_FAINT = '#6E5159';
 const PAPER = '#FFF5E8';
 
 export default function NotifyMeModal({ product, onClose }) {

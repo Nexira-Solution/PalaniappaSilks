@@ -8,14 +8,14 @@ import ComboImageGallery from './ComboImageGallery';
 import { ShoppingBag, Zap, Ruler, Minus, Plus, PackageCheck, AlertCircle, ChevronDown } from 'lucide-react';
 import { piecesPerUnit } from '@/lib/comboPieces';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 // Keep in sync with the rest of the storefront.
 const INK = '#24052F';       // deep purple for text
-const INK_SOFT = '#6E5A7C';  // muted purple-grey for secondary text
-const PURPLE = '#4B087A';    // royal purple: prices, active states, outlines
+const INK_SOFT = '#6E5159';  // muted purple-grey for secondary text
+const PURPLE = '#9A0024';    // royal purple: prices, active states, outlines
 const GOLD = '#F7B900';      // buttons and premium details
-const WASH = '#F6EAF9';      // light lavender tint for selected / soft fills
-const LINE = '#D9B4E8';      // soft lavender borders
+const WASH = '#FBF0F2';      // light lavender tint for selected / soft fills
+const LINE = '#E8C3CC';      // soft lavender borders
 const PAPER = '#FFF5E8';     // ivory background
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 

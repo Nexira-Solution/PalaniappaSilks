@@ -33,8 +33,9 @@ const LiveStreamsSchema = new mongoose.Schema(
 const SettingsSchema = new mongoose.Schema(
   {
     key: { type: String, required: true, unique: true },
-    storeName: { type: String },
-    logo: { type: String },
+    storeName: { type: String, default: () => process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS' },
+    logo: { type: String, default: '/logo.png?v=2' },
+    favicon: { type: String, default: '/favicon.png?v=2' },
     whatsapp: { type: String },
     instagram: { type: String },
     address: { type: String },

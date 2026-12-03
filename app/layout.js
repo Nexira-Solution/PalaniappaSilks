@@ -1,12 +1,10 @@
 import './globals.css';
 import { Playfair_Display, Poppins } from 'next/font/google';
-import { unstable_cache } from 'next/cache';
 import { Toaster } from 'react-hot-toast';
 import { CartProvider } from '@/components/CartContext';
 import { WishlistProvider } from '@/components/WhishlistContext';
 // import BottomNav from '@/components/BottomNav';
-import { dbConnect } from '@/lib/mongodb';
-import Settings from '@/models/Settings';
+import { getSiteSettings } from '@/lib/siteSettings';
 
 const display = Playfair_Display({
   subsets: ['latin'],
@@ -22,36 +20,24 @@ const body = Poppins({
   display: 'swap',
 });
 
-const SITE_NAME = 'Purple Queen';
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.purplequeen.in').replace(/\/+$/, '');
-const DEFAULT_TITLE = 'Purple Queen | Women Kurtis, Nighties & Innerwear Online';
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS';
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.palaniappakolathur.com').replace(/\/+$/, '');
+const DEFAULT_TITLE = `${SITE_NAME} | Kolathur, Tamil Nadu`;
 const DEFAULT_DESCRIPTION =
-  'Shop women’s kurtis, nighties, innerwear and trending ethnic wear online at Purple Queen. Quality fabrics, latest designs, easy returns and fast delivery across India.';
+  `Shop online at ${SITE_NAME} (P.E.PALANIAPPA MUDALIAR & SONS), 39, Mariamman Kovil Street, Kolathur, Tamil Nadu - 636303, India. Quality collections and fast delivery across India.`;
 
-// Cached for 1 hour. Call revalidateTag('settings') after saving settings in admin.
-const getSeoSettings = unstable_cache(
-  async () => {
-    try {
-      await dbConnect();
-      const s = await Settings.findOne({ key: 'global' })
-        .select('seoTitle seoDescription')
-        .lean();
-      return s
-        ? { seoTitle: s.seoTitle || null, seoDescription: s.seoDescription || null }
-        : null;
-    } catch {
-      return null;
-    }
-  },
-  ['global-seo-settings'],
-  { revalidate: 3600, tags: ['settings'] }
-);
+function resolveAssetUrl(pathOrUrl) {
+  if (!pathOrUrl) return `${SITE_URL}/logo.png`;
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  return `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+}
 
 export async function generateMetadata() {
-  const settings = await getSeoSettings();
+  const settings = await getSiteSettings();
 
   const title = settings?.seoTitle || DEFAULT_TITLE;
   const description = settings?.seoDescription || DEFAULT_DESCRIPTION;
+  const favicon = settings?.favicon || '/favicon.png';
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -70,7 +56,11 @@ export async function generateMetadata() {
       'night dress for women',
       'innerwear online',
       'ethnic wear for women',
-      'Purple Queen',
+      SITE_NAME,
+      'P.E.PALANIAPPA SILKS',
+      'PALANIAPPA SILKS',
+      'P.E.PALANIAPPA MUDALIAR & SONS',
+      'Kolathur',
       'women fashion India',
     ],
     // NOTE: do NOT set `alternates.canonical` here. A layout-level canonical
@@ -105,8 +95,9 @@ export async function generateMetadata() {
     // Add after verifying in Google Search Console / Bing Webmaster
     // verification: { google: 'YOUR_GOOGLE_CODE', other: { 'msvalidate.01': 'YOUR_BING_CODE' } },
     icons: {
-      icon: '/favicon.ico',
-      // apple: '/apple-touch-icon.png',
+      icon: favicon,
+      shortcut: favicon,
+      apple: favicon,
     },
   };
 }
@@ -117,36 +108,48 @@ export const viewport = {
   themeColor: '#ffffff',
 };
 
-// Site-wide structured data: Organization + WebSite (enables sitelinks / brand knowledge panel)
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/logo.png`, // make sure this file exists in /public
-      // sameAs: ['https://www.instagram.com/...', 'https://www.facebook.com/...'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      inLanguage: 'en-IN',
-      publisher: { '@id': `${SITE_URL}/#organization` },
-      // Keep only if you have a /search?q= page
-      // potentialAction: {
-      //   '@type': 'SearchAction',
-      //   target: `${SITE_URL}/search?q={search_term_string}`,
-      //   'query-input': 'required name=search_term_string',
-      // },
-    },
-  ],
-};
+export default async function RootLayout({ children }) {
+  const settings = await getSiteSettings();
+  const siteName = settings?.storeName || SITE_NAME;
+  const logoUrl = resolveAssetUrl(settings?.logo || '/logo.png');
 
-export default function RootLayout({ children }) {
+  // Site-wide structured data: Organization + WebSite (enables sitelinks / brand knowledge panel)
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['Organization', 'LocalBusiness'],
+        '@id': `${SITE_URL}/#organization`,
+        name: siteName,
+        legalName: 'P.E.PALANIAPPA MUDALIAR & SONS',
+        url: SITE_URL,
+        logo: logoUrl,
+        email: settings?.email || 'info@palaniappakolathur.com',
+        telephone: `+91${String(settings?.phone || '9487621526').replace(/\D/g, '').slice(-10)}`,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '39, Mariamman Kovil Street',
+          addressLocality: 'Kolathur',
+          addressRegion: 'Tamil Nadu',
+          postalCode: '636303',
+          addressCountry: 'IN',
+        },
+        sameAs: [
+          settings?.instagram ||
+            'https://www.instagram.com/palaniappa_silks_kolathur?fqnt=MXA1OGpyYW8xeTRvcg==',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: siteName,
+        inLanguage: 'en-IN',
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+
   return (
     <html lang="en-IN">
       {/* background comes from globals.css (white) */}
@@ -173,18 +176,18 @@ export default function RootLayout({ children }) {
           toastOptions={{
             style: {
               fontFamily: 'var(--font-body)',
-              background: '#fff',
-              color: '#241B21',
-              border: '1px solid #EEE3DA',
+              background: '#FFF5E8',
+              color: '#24052F',
+              border: '1px solid #E8C3CC',
               borderRadius: '6px',
               fontSize: '13px',
               fontWeight: '500',
             },
             success: {
-              iconTheme: { primary: '#D9946A', secondary: '#fff' },
+              iconTheme: { primary: '#F7B900', secondary: '#24052F' },
             },
             error: {
-              iconTheme: { primary: '#C17F55', secondary: '#fff' },
+              iconTheme: { primary: '#9A0024', secondary: '#FFF5E8' },
             },
           }}
         />

@@ -9,20 +9,20 @@ import { useCart } from './CartContext';
 import { useWishlist } from './WhishlistContext';
 import CouponMarquee from './CouponMarquee';
 
-const STORE_NAME = 'Shea Fashions';
+const STORE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS';
 
 // WhatsApp number that receives bulk enquiries: country code + number, digits only
 // (example: 919876543210). Set NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local, or pass
 // a `whatsappNumber` prop to <Navbar />.
-const DEFAULT_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919092955054';
+const DEFAULT_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919487621526';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
 // Keep these tokens in sync with CouponMarquee.
-const PURPLE = '#4B087A';      // royal purple: hover / active text, dropdown headings
+const PURPLE = '#9A0024';      // royal purple: hover / active text, dropdown headings
 const INK = '#24052F';         // primary text (deep purple)
-const INK_FAINT = '#6E5A7C';   // secondary text (muted purple-grey)
+const INK_FAINT = '#6E5159';   // secondary text (muted purple-grey)
 const GOLD = '#F7B900';        // buttons, badges, premium accents
-const HAIRLINE = '#D9B4E8';    // soft lavender borders
+const HAIRLINE = '#E8C3CC';    // soft lavender borders
 const PAPER = '#FFF5E8';       // ivory background
 const RUST = '#B0503A';        // form errors
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
@@ -81,12 +81,12 @@ function BulkEnquiryModal({ whatsappNumber, categories, products, onClose }) {
 
   const filteredProducts = selectedCategory
     ? products.filter((p) => {
-        const key = String(p.category?._id ?? p.category ?? '');
-        const slug = p.category?.slug ?? p.categorySlug;
-        return selectedCategory.nodes.some(
-          (n) => String(n._id) === key || n.slug === key || (slug && n.slug === slug)
-        );
-      })
+      const key = String(p.category?._id ?? p.category ?? '');
+      const slug = p.category?.slug ?? p.categorySlug;
+      return selectedCategory.nodes.some(
+        (n) => String(n._id) === key || n.slug === key || (slug && n.slug === slug)
+      );
+    })
     : [];
 
   const selectedProduct = products.find((p) => String(p._id) === productId);
@@ -259,7 +259,13 @@ function BulkEnquiryModal({ whatsappNumber, categories, products, onClose }) {
 // `categories` = main categories, each with its own `subcategories` array.
 // It is loaded and cached on the server (see lib/navCategories.js and the shop
 // layout), so the browser no longer calls /api/categories on every page view.
-export default function Navbar({ categories = [], products = [], whatsappNumber = DEFAULT_WHATSAPP_NUMBER }) {
+export default function Navbar({
+  categories = [],
+  products = [],
+  whatsappNumber = DEFAULT_WHATSAPP_NUMBER,
+  logo = '/logo.png?v=2',
+  storeName = STORE_NAME,
+}) {
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
@@ -365,12 +371,14 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
                 </Link>
 
                 <div className="relative" onMouseEnter={openShop} onMouseLeave={scheduleCloseShop}>
-                  <button
+                  <Link
+                    href="/products"
+                    onClick={() => setShopOpen(false)}
                     className="text-[13px] font-normal tracking-[1.5px] uppercase transition-colors"
                     style={{ color: shopOpen ? PURPLE : INK }}
                   >
                     Shop
-                  </button>
+                  </Link>
 
                   {shopOpen && categories.length > 0 && (
                     <div className="absolute left-0 top-full pt-5" style={{ width: '620px' }}>
@@ -451,14 +459,14 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
             </div>
 
             {/* Center: logo */}
-            <Link href="/" className="flex items-center justify-self-center">
-              <div className="relative w-28 h-28 sm:w-36 sm:h-36">
+            <Link href="/" className="flex items-center justify-self-center py-2">
+              <div className="relative w-36 h-14 sm:w-48 sm:h-20">
                 {/* `sizes` stops Next from generating huge srcset variants for a small logo */}
                 <Image
-                  src="/logo.png"
-                  alt={STORE_NAME}
+                  src={logo || '/logo.png?v=2'}
+                  alt={storeName}
                   fill
-                  sizes="(min-width: 640px) 144px, 112px"
+                  sizes="(min-width: 640px) 192px, 144px"
                   className="object-contain"
                   priority
                 />
@@ -544,12 +552,12 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
             className="flex items-center justify-between px-6 py-4"
             style={{ borderBottom: `1px solid ${HAIRLINE}` }}
           >
-            <div className="relative w-16 h-16">
+            <div className="relative w-32 h-12">
               <Image
-                src="/logo.png"
-                alt={STORE_NAME}
+                src={logo || '/logo.png?v=2'}
+                alt={storeName}
                 fill
-                sizes="64px"
+                sizes="128px"
                 className="object-contain"
               />
             </div>
@@ -574,12 +582,14 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
               Home
             </Link>
 
-            <div
+            <Link
+              href="/products"
+              onClick={closeMobileMenu}
               className="py-3.5 text-[14px] tracking-[1.5px] uppercase"
               style={{ color: INK, borderBottom: `1px solid ${HAIRLINE}` }}
             >
               Shop
-            </div>
+            </Link>
 
             {SHOP_GROUPS.map((group) => (
               <div key={group.key} style={{ borderBottom: `1px solid ${HAIRLINE}` }}>

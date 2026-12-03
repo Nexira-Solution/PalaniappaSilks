@@ -12,11 +12,11 @@ import { useWishlist } from '@/components/WhishlistContext'; // adjust path as n
 // Loaded only when a customer actually taps "Notify me" (keeps the grid light)
 const NotifyMeModal = dynamic(() => import('@/components/Notifymemodal'), { ssr: false });
 
-const PURPLE = '#4B087A';
+const PURPLE = '#9A0024';
 const GOLD = '#F7B900';
 const INK = '#24052F';
-const INK_FAINT = '#6E5A7C';
-const WASH = '#F6EAF9';
+const INK_FAINT = '#6E5159';
+const WASH = '#FBF0F2';
 const PAPER = '#FFF5E8';
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 

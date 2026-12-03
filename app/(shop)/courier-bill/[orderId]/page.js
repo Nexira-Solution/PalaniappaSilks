@@ -5,14 +5,14 @@ import Settings from '@/models/Settings';
 import { formatINR } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
+// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold)
-const PEACH_LIGHT = '#F3E6F8';  // accent background (light lavender)
-const LINE = '#D9B4E8';         // borders (lavender)
+const PEACH_LIGHT = '#F9EBEF';  // accent background (light lavender)
+const LINE = '#E8C3CC';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // royal purple (labels, COD highlight)
+const PURPLE = '#9A0024';       // royal purple (labels, COD highlight)
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default async function CourierBillPage({ params }) {
@@ -51,8 +51,8 @@ export default async function CourierBillPage({ params }) {
       <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5" style={{ color: PURPLE }}>
         From
       </p>
-      <p className="text-sm" style={{ color: INK }}>{settings?.storeName || 'Shea Fashions'}</p>
-      <p className="text-sm" style={{ color: INK_SOFT }}>{settings?.address || 'Tamil Nadu'}</p>
+      <p className="text-sm" style={{ color: INK }}>{settings?.storeName || process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS'}</p>
+      <p className="text-sm" style={{ color: INK_SOFT }}>{settings?.address || 'P.E.PALANIAPPA MUDALIAR & SONS, 39, Mariamman Kovil Street, Kolathur, Tamil Nadu - 636303, India'}</p>
 
       <p className="text-[11px] font-medium uppercase tracking-[0.18em] mt-5 mb-1.5" style={{ color: PURPLE }}>
         To

@@ -6,17 +6,17 @@ import toast from 'react-hot-toast';
 import { Package, Phone, Truck, Star, X, Loader2, ImagePlus, CheckCircle2 } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
+// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold) - stars, icons, dashed borders, buttons
-const PEACH_LIGHT = '#F3E6F8';  // accent background (light lavender)
-const PEACH_WASH = '#F9F0FC';   // lighter lavender tint (image placeholders)
+const PEACH_LIGHT = '#F9EBEF';  // accent background (light lavender)
+const PEACH_WASH = '#FDF5F7';   // lighter lavender tint (image placeholders)
 const GOLD_WASH = '#FFF0C2';    // pale gold tint (status chips)
-const NEUTRAL_WASH = '#F1E8F5'; // neutral status chip background
-const LINE = '#D9B4E8';         // borders (lavender)
+const NEUTRAL_WASH = '#F7E8EC'; // neutral status chip background
+const LINE = '#E8C3CC';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // royal purple (prices, success, links)
+const PURPLE = '#9A0024';       // royal purple (prices, success, links)
 const RUST = '#B0503A';         // errors / cancelled (kept for clear warning color)
 const GOLD_DARK = '#8A6500';    // darker gold for readable accent text on light tints
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
@@ -26,7 +26,7 @@ const STATUS_STYLES = {
   confirmed: { color: GOLD_DARK, background: GOLD_WASH },
   packed:    { color: GOLD_DARK, background: GOLD_WASH },
   shipped:   { color: INK,       background: PEACH_LIGHT },
-  delivered: { color: PURPLE,    background: '#EBD9F5' },
+  delivered: { color: PURPLE,    background: '#F4D9E0' },
   cancelled: { color: RUST,      background: '#FBEAE6' },
   returned:  { color: INK_SOFT,  background: NEUTRAL_WASH },
 };
