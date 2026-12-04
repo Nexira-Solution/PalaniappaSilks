@@ -27,7 +27,7 @@ const DEFAULT_DESCRIPTION =
   `Shop online at ${SITE_NAME} (P.E.PALANIAPPA MUDALIAR & SONS), 39, Mariamman Kovil Street, Kolathur, Tamil Nadu - 636303, India. Quality collections and fast delivery across India.`;
 
 function resolveAssetUrl(pathOrUrl) {
-  if (!pathOrUrl) return `${SITE_URL}/logo.png`;
+  if (!pathOrUrl) return `${SITE_URL}/logo.png?v=3`;
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
   return `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
 }
@@ -37,7 +37,7 @@ export async function generateMetadata() {
 
   const title = settings?.seoTitle || DEFAULT_TITLE;
   const description = settings?.seoDescription || DEFAULT_DESCRIPTION;
-  const favicon = settings?.favicon || '/favicon.png';
+  const favicon = settings?.favicon || '/logo.png?v=3';
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -111,7 +111,7 @@ export const viewport = {
 export default async function RootLayout({ children }) {
   const settings = await getSiteSettings();
   const siteName = settings?.storeName || SITE_NAME;
-  const logoUrl = resolveAssetUrl(settings?.logo || '/logo.png');
+  const logoUrl = resolveAssetUrl(settings?.logo || '/logo.png?v=3');
 
   // Site-wide structured data: Organization + WebSite (enables sitelinks / brand knowledge panel)
   const jsonLd = {
@@ -176,18 +176,18 @@ export default async function RootLayout({ children }) {
           toastOptions={{
             style: {
               fontFamily: 'var(--font-body)',
-              background: '#FFF5E8',
-              color: '#24052F',
-              border: '1px solid #E8C3CC',
+              background: '#fff',
+              color: '#241B21',
+              border: '1px solid #EEE3DA',
               borderRadius: '6px',
               fontSize: '13px',
               fontWeight: '500',
             },
             success: {
-              iconTheme: { primary: '#F7B900', secondary: '#24052F' },
+              iconTheme: { primary: '#D9946A', secondary: '#fff' },
             },
             error: {
-              iconTheme: { primary: '#9A0024', secondary: '#FFF5E8' },
+              iconTheme: { primary: '#C17F55', secondary: '#fff' },
             },
           }}
         />

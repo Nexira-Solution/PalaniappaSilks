@@ -6,12 +6,12 @@ import { useCart, cartKey, formatSelections } from '@/components/CartContext';
 import { formatINR } from '@/lib/utils';
 import { Trash2, ShoppingBag } from 'lucide-react';
 
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
 const INK = '#24052F';        // deep plum text
-const INK_SOFT = '#7A5B63';   // muted plum-gray
-const PURPLE = '#9A0024';     // royal purple (headings, prices)
-const WASH = '#F9EBEF';       // very light lavender fill
-const LINE = '#E8C3CC';       // lavender borders
+const INK_SOFT = '#7A6685';   // muted plum-gray
+const PURPLE = '#4B087A';     // royal purple (headings, prices)
+const WASH = '#F3E6F8';       // very light lavender fill
+const LINE = '#D9B4E8';       // lavender borders
 const PAPER = '#FFF5E8';      // ivory
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 

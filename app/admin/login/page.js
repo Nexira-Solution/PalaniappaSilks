@@ -5,19 +5,19 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 
-// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
+// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
-const LINE = '#E8C3CC';         // borders (lavender)
+const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
+const LINE = '#D9B4E8';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#9A0024';       // royal purple (brand name, focus border)
+const PURPLE = '#4B087A';       // royal purple (brand name, focus border)
 const GOLD = '#F7B900';         // button
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [logo, setLogo] = useState('/logo.png?v=2');
+  const [logo, setLogo] = useState('/logo.png?v=3');
   const [storeName, setStoreName] = useState(process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS');
   const router = useRouter();
 
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
       <form onSubmit={submit} className="w-full max-w-[340px]">
         <div className="text-center mb-8">
           <Image
-            src={logo || '/logo.png?v=2'}
+            src={logo || '/logo.png?v=3'}
             alt={storeName}
             width={180}
             height={60}

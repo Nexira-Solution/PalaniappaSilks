@@ -4,13 +4,13 @@ import { X } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
 
 // Design tokens — same teal / gold / cream system as the rest of the site.
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
-const INK = '#24052F';
-const INK_SOFT = '#6E5159';
-const TEAL = '#9A0024';
-const WASH = '#FBF0F2';
-const LINE = '#E8C3CC';
-const PAPER = '#FFF5E8';
+// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
+const INK = '#172A29';
+const INK_SOFT = '#6B7C7A';
+const TEAL = '#064E4A';
+const WASH = '#F5EFE0';
+const LINE = '#E7DCC5';
+const PAPER = '#FFFDF5';
 
 export default function OrderItemModal({ item, image, categoryName, productSku, onClose }) {
   if (!item) return null;
@@ -20,7 +20,7 @@ export default function OrderItemModal({ item, image, categoryName, productSku, 
   return (
     <div
       className="fixed inset-0 flex items-center justify-center z-50 p-4"
-      style={{ background: 'rgba(36,5,47,0.55)' }}
+      style={{ background: 'rgba(23,42,41,0.55)' }}
       onClick={onClose}
     >
       <div

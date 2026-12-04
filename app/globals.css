@@ -5,35 +5,29 @@
 :root {
   /* Fonts (--font-display and --font-body are set by next/font in layout.js) */
 
-  /* Brand palette: #9A0024 #650018 #F7B900 #D9A000 #FFF5E8 #E8C3CC #B33A54 #24052F */
-  --brand-maroon: #9A0024;         /* primary (royal maroon) */
-  --brand-maroon-dark: #650018;    /* primary hover (deep maroon) */
+  /* Brand palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8 */
+  --brand-purple: #4B087A;         /* primary (royal purple) */
+  --brand-purple-dark: #36055A;    /* primary hover (darker shade of purple) */
   --brand-gold: #F7B900;           /* buttons and premium details */
   --brand-gold-dark: #D9A000;      /* gold hover (darker shade) */
   --brand-gold-text: #8A6500;      /* text-safe gold for use on ivory */
   --brand-ivory: #FFF5E8;          /* page background */
-  --brand-rose: #B33A54;           /* secondary highlight */
-  --brand-rose-light: #E8C3CC;     /* borders, soft fills */
-  --brand-rose-wash: #F9EBEF;      /* wash fill (light tint of rose) */
+  --brand-lavender: #D9B4E8;       /* borders, soft fills */
+  --brand-lavender-light: #F3E6F8; /* wash fill (light tint of lavender) */
   --brand-ink: #24052F;            /* text */
 
-  --brand-border: var(--brand-rose-light);
+  --brand-border: var(--brand-lavender);
 
-  /* Legacy aliases: existing var(--brand-purple*), var(--brand-lavender*),
-     var(--brand-teal*), var(--brand-cream) and var(--brand-sand*)
+  /* Legacy aliases: existing var(--brand-teal*), var(--brand-cream) and var(--brand-sand*)
      references keep working and now resolve to the new palette. */
-  --brand-purple: var(--brand-maroon);
-  --brand-purple-dark: var(--brand-maroon-dark);
-  --brand-lavender: var(--brand-rose-light);
-  --brand-lavender-light: var(--brand-rose-wash);
-  --brand-teal: var(--brand-maroon);
-  --brand-teal-dark: var(--brand-maroon-dark);
+  --brand-teal: var(--brand-purple);
+  --brand-teal-dark: var(--brand-purple-dark);
   --brand-cream: var(--brand-ivory);
-  --brand-sand: var(--brand-rose-light);
-  --brand-sand-light: var(--brand-rose-wash);
+  --brand-sand: var(--brand-lavender);
+  --brand-sand-light: var(--brand-lavender-light);
   --brand-peach: var(--brand-gold);
   --brand-peach-dark: var(--brand-gold-text);
-  --brand-peach-light: var(--brand-rose-wash);
+  --brand-peach-light: var(--brand-lavender-light);
 }
 
 html {
@@ -105,10 +99,10 @@ body {
   border-color: var(--brand-purple);
 }
 
-/* Outline button: maroon border, flips to solid maroon on hover */
+/* Outline button: purple border, flips to solid purple on hover */
 .btn-outline {
-  border: 1px solid var(--brand-maroon);
-  color: var(--brand-maroon);
+  border: 1px solid var(--brand-purple);
+  color: var(--brand-purple);
   font-weight: 500;
   border-radius: 4px;
   padding: 0.65rem 1.5rem;
@@ -118,15 +112,14 @@ body {
   cursor: pointer;
 }
 .btn-outline:hover {
-  background: var(--brand-maroon-dark);
-  border-color: var(--brand-maroon-dark);
+  background: var(--brand-purple);
   color: var(--brand-ivory);
 }
 
-/* Soft secondary button (soft rose wash fill) */
+/* Soft secondary button (lavender-wash fill) */
 .btn-gold {
-  background: var(--brand-rose-wash);
-  color: var(--brand-maroon);
+  background: var(--brand-lavender-light);
+  color: var(--brand-purple);
   font-weight: 600;
   border-radius: 4px;
   padding: 0.7rem 1.6rem;
@@ -136,7 +129,7 @@ body {
   cursor: pointer;
 }
 .btn-gold:hover {
-  background: var(--brand-rose-light);
+  background: var(--brand-lavender);
 }
 
 /* Section title */

@@ -25,7 +25,7 @@ function SearchResults() {
 
       {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {Array.from({ length: 8 }).map((_, i) => <div key={i} className="aspect-[3/4] rounded-xl bg-[#FBF0F2] animate-pulse" />)}
+          {Array.from({ length: 8 }).map((_, i) => <div key={i} className="aspect-[3/4] rounded-xl bg-pink-50 animate-pulse" />)}
         </div>
       ) : products.length === 0 ? (
         <p className="text-neutral-400 py-10 text-center">No products matched your search.</p>

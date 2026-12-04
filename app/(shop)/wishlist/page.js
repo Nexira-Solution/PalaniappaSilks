@@ -6,11 +6,11 @@ import { Heart } from 'lucide-react';
 import { useWishlist } from '@/components/WhishlistContext';
 import ProductCard from '@/components/ProductCard';
 
-// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
+// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold) - empty-state icon, primary button
-const PEACH_WASH = '#F9EBEF';   // light lavender tint (loading placeholders)
+const PEACH_WASH = '#F3E6F8';   // light lavender tint (loading placeholders)
 const PAPER = '#FFF5E8';        // page background (ivory)
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 

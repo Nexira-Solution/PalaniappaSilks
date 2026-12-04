@@ -5,13 +5,13 @@ import { Star, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { useRef, useState, useEffect } from 'react';
 
 // Design tokens: shared royal purple / gold / ivory theme
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
-const PURPLE = '#9A0024';     // royal purple: title, names, card top rule
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+const PURPLE = '#4B087A';     // royal purple: title, names, card top rule
 const GOLD = '#F7B900';       // star ratings, premium details
 const INK = '#24052F';        // deep purple for text
-const INK_FAINT = '#6E5159';  // muted purple-grey for secondary text
-const HAIRLINE = '#E8C3CC';   // soft lavender borders
-const WASH = '#FBF0F2';       // placeholder / hover fill (light lavender tint)
+const INK_FAINT = '#6E5A7C';  // muted purple-grey for secondary text
+const HAIRLINE = '#D9B4E8';   // soft lavender borders
+const WASH = '#F6EAF9';       // placeholder / hover fill (light lavender tint)
 const PAPER = '#FFF5E8';      // ivory background
 
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
@@ -77,7 +77,7 @@ export default function ReviewSection({ reviews }) {
           <div className="hidden sm:flex items-center gap-2 mt-5">
             <button
               onClick={() => scrollByAmount(-1)}
-              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#FBF0F2]"
+              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#F6EAF9]"
               style={{ background: 'transparent', color: PURPLE, border: `1px solid ${HAIRLINE}` }}
               aria-label="Previous reviews"
             >
@@ -85,7 +85,7 @@ export default function ReviewSection({ reviews }) {
             </button>
             <button
               onClick={() => scrollByAmount(1)}
-              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#FBF0F2]"
+              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#F6EAF9]"
               style={{ background: 'transparent', color: PURPLE, border: `1px solid ${HAIRLINE}` }}
               aria-label="Next reviews"
             >

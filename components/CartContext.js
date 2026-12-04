@@ -8,10 +8,10 @@ const CartContext = createContext(null);
 const STORAGE_KEY = 'lb_cart_v1';
 
 // ── Brand tokens: royal purple / gold / ivory theme ────────
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
-const PURPLE = '#9A0024'; // royal purple, primary brand
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+const PURPLE = '#4B087A'; // royal purple, primary brand
 const GOLD = '#F7B900'; // premium details
-const HAIRLINE = '#E8C3CC'; // soft lavender borders
+const HAIRLINE = '#D9B4E8'; // soft lavender borders
 const PAPER = '#FFF5E8'; // ivory background
 const INK = '#24052F'; // deep purple for text
 const RUST = '#B0503A'; // kept as-is: out-of-stock / error needs to read as a warning

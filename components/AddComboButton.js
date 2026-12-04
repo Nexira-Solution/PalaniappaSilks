@@ -5,13 +5,13 @@ import { useRouter } from 'next/navigation';
 import { ShoppingBag, Zap } from 'lucide-react';
 import { piecesPerUnit } from '@/lib/comboPieces';
 
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
-const PURPLE = '#9A0024';      // primary brand (royal purple)
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+const PURPLE = '#4B087A';      // primary brand (royal purple)
 const GOLD = '#F7B900';        // buttons / premium accents
 const GOLD_DARK = '#D9A000';   // gold hover state
 const IVORY = '#FFF5E8';       // website background
 const INK = '#24052F';         // deep purple for text on gold
-const LILAC = '#E8C3CC';       // soft accent / hover tint
+const LILAC = '#D9B4E8';       // soft accent / hover tint
 
 export default function AddComboButton({ combo }) {
   const { addItem } = useCart();

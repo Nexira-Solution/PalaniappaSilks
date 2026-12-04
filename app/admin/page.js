@@ -5,13 +5,13 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { formatINR } from '@/lib/utils';
 import { IndianRupee, ShoppingCart, Package, AlertTriangle } from 'lucide-react';
 
-// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
+// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
 const GOLD = '#F7B900';         // accent (gold) - icons
-const LINE = '#E8C3CC';         // borders / dividers (lavender)
+const LINE = '#D9B4E8';         // borders / dividers (lavender)
 const PAPER = '#FFF5E8';        // card background (ivory)
-const PURPLE = '#9A0024';       // royal purple (chart line, key numbers)
+const PURPLE = '#4B087A';       // royal purple (chart line, key numbers)
 const RUST = '#B0503A';         // errors
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 

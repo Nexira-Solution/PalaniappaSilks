@@ -49,7 +49,7 @@ export default function AdminNotifyPage() {
         const waiting = g.items.filter((i) => i.status !== 'notified');
         return (
           <section key={g.productId} className="mb-8 border rounded-xl overflow-hidden">
-            <header className="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#FBF0F2]">
+            <header className="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#F6EAF9]">
               <div>
                 <h2 className="font-semibold">{g.name}</h2>
                 <p className="text-sm text-gray-600">{g.items.length} request(s) · {waiting.length} waiting</p>
@@ -57,7 +57,7 @@ export default function AdminNotifyPage() {
               <button
                 disabled={!waiting.length}
                 onClick={() => sendOne(waiting[0])}
-                className="px-4 py-2 rounded-full font-semibold bg-[#9A0024] text-white disabled:opacity-40"
+                className="px-4 py-2 rounded-full font-semibold bg-[#4B087A] text-white disabled:opacity-40"
               >
                 Send to next ({waiting.length})
               </button>

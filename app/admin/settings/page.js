@@ -105,11 +105,11 @@ export default function AdminSettingsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-sm font-medium">Logo Path / URL</label>
-            <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" placeholder="/logo.png" value={form.logo || ''} onChange={(e) => setForm({ ...form, logo: e.target.value })} />
+            <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" placeholder="/logo.png?v=3" value={form.logo || ''} onChange={(e) => setForm({ ...form, logo: e.target.value })} />
           </div>
           <div>
             <label className="text-sm font-medium">Favicon Path / URL</label>
-            <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" placeholder="/favicon.png" value={form.favicon || ''} onChange={(e) => setForm({ ...form, favicon: e.target.value })} />
+            <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" placeholder="/logo.png?v=3" value={form.favicon || ''} onChange={(e) => setForm({ ...form, favicon: e.target.value })} />
           </div>
         </div>
         <div>

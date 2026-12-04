@@ -27,10 +27,10 @@ const SOCIALS = [
   },
 ];
 
-// Palette: #650018 #F7B900 #FFF5E8 #24052F #E8C3CC
+// Palette: #6B2682 #F7B900 #FFF5E8 #24052F #D9B4E8
 // Medium purple footer with ivory text and gold accents.
 // Keep BG in sync with CouponMarquee and Navbar. Keep the rest in sync with FooterLinks.
-const BG = '#650018';
+const BG = '#6B2682';
 const ACCENT = '#F7B900';
 const TEXT = '#FFF5E8';
 const TEXT_SOFT = 'rgba(255,245,232,0.75)';
@@ -48,7 +48,7 @@ export default async function Footer() {
     getCategories(),
   ]);
   const storeName = settings.storeName || STORE_NAME;
-  const logo = settings.logo || '/logo.png?v=2';
+  const logo = settings.logo || '/logo.png?v=3';
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP || settings.whatsapp || DEFAULT_WHATSAPP;
   const email = settings.email || EMAIL;
   const phones = settings.phone ? [settings.phone] : PHONES;

@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react';
 import { Tag, Truck } from 'lucide-react';
 
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
 // Keep these tokens in sync with Navbar if you tweak the palette.
-const BG = '#650018';                       // slightly darker medium purple
+const BG = '#6B2682';                       // slightly darker medium purple
 const TEXT = '#FFF5E8';                     // ivory text
 const TEXT_FAINT = 'rgba(255, 245, 232, 0.75)';
 const ACCENT = '#F7B900';                   // gold icons / coupon code underline

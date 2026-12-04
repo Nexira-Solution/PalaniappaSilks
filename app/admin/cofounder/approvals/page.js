@@ -6,9 +6,9 @@ import { ArrowLeft, RefreshCw } from 'lucide-react';
 import ProposalCard from '../ProposalCard';
 
 // Same tokens as AdminShell
-const INK_SOFT = '#7A5B63'; // muted plum-gray for secondary text
-const PURPLE = '#9A0024';   // royal purple (primary)
-const LINE = '#E8C3CC';     // lavender borders
+const INK_SOFT = '#7A6685'; // muted plum-gray for secondary text
+const PURPLE = '#4B087A';   // royal purple (primary)
+const LINE = '#D9B4E8';     // lavender borders
 
 export default function ApprovalsPage() {
   const [data, setData] = useState({ pending: [], recent: [] });

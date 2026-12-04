@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Instagram, Facebook, Youtube } from 'lucide-react';
 
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
 // Keep in sync with Footer.
 const ACCENT = '#F7B900';
 const TEXT = '#FFF5E8';

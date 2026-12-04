@@ -6,14 +6,14 @@ import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
 
-// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
+// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold) - ring around the success icon
-const PEACH_WASH = '#F9EBEF';   // icon circle background (light lavender)
-const LINE = '#E8C3CC';         // borders (lavender)
+const PEACH_WASH = '#F3E6F8';   // icon circle background (light lavender)
+const LINE = '#D9B4E8';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#9A0024';       // royal purple (success icon, total)
+const PURPLE = '#4B087A';       // royal purple (success icon, total)
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default function OrderSuccessPage() {

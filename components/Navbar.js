@@ -16,13 +16,13 @@ const STORE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS';
 // a `whatsappNumber` prop to <Navbar />.
 const DEFAULT_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919487621526';
 
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
 // Keep these tokens in sync with CouponMarquee.
-const PURPLE = '#9A0024';      // royal purple: hover / active text, dropdown headings
+const PURPLE = '#4B087A';      // royal purple: hover / active text, dropdown headings
 const INK = '#24052F';         // primary text (deep purple)
-const INK_FAINT = '#6E5159';   // secondary text (muted purple-grey)
+const INK_FAINT = '#6E5A7C';   // secondary text (muted purple-grey)
 const GOLD = '#F7B900';        // buttons, badges, premium accents
-const HAIRLINE = '#E8C3CC';    // soft lavender borders
+const HAIRLINE = '#D9B4E8';    // soft lavender borders
 const PAPER = '#FFF5E8';       // ivory background
 const RUST = '#B0503A';        // form errors
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
@@ -263,7 +263,7 @@ export default function Navbar({
   categories = [],
   products = [],
   whatsappNumber = DEFAULT_WHATSAPP_NUMBER,
-  logo = '/logo.png?v=2',
+  logo = '/logo.png?v=3',
   storeName = STORE_NAME,
 }) {
   const [query, setQuery] = useState('');
@@ -463,7 +463,7 @@ export default function Navbar({
               <div className="relative w-36 h-14 sm:w-48 sm:h-20">
                 {/* `sizes` stops Next from generating huge srcset variants for a small logo */}
                 <Image
-                  src={logo || '/logo.png?v=2'}
+                  src={logo || '/logo.png?v=3'}
                   alt={storeName}
                   fill
                   sizes="(min-width: 640px) 192px, 144px"
@@ -554,7 +554,7 @@ export default function Navbar({
           >
             <div className="relative w-32 h-12">
               <Image
-                src={logo || '/logo.png?v=2'}
+                src={logo || '/logo.png?v=3'}
                 alt={storeName}
                 fill
                 sizes="128px"

@@ -1,11 +1,11 @@
 import Link from 'next/link';
 
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
-const PURPLE = '#9A0024';     // royal purple: active page
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+const PURPLE = '#4B087A';     // royal purple: active page
 const INK = '#24052F';        // deep purple for text
-const INK_FAINT = '#6E5159';  // muted purple-grey for the ellipsis
+const INK_FAINT = '#6E5A7C';  // muted purple-grey for the ellipsis
 const PAPER = '#FFF5E8';      // ivory
-const HAIRLINE = '#E8C3CC';   // soft lavender borders
+const HAIRLINE = '#D9B4E8';   // soft lavender borders
 
 function getPageNumbers(current, total) {
   const delta = 1;

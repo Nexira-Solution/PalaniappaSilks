@@ -5,13 +5,13 @@ import Settings from '@/models/Settings';
 import { formatINR } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 
-// Theme: #9A0024 (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #E8C3CC (lavender)
+// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
 const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A5B63';     // muted text (derived plum-gray)
+const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
 const PEACH = '#F7B900';        // accent (gold) - used for the total's divider
-const LINE = '#E8C3CC';         // borders (lavender)
+const LINE = '#D9B4E8';         // borders (lavender)
 const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#9A0024';       // royal purple (labels, discount, total)
+const PURPLE = '#4B087A';       // royal purple (labels, discount, total)
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default async function InvoicePage({ params }) {

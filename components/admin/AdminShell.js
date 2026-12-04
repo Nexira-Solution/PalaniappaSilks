@@ -11,13 +11,13 @@ import {
 } from 'lucide-react';
 
 // Design tokens: same royal purple / gold / ivory system as the rest of the site.
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
 const INK = '#24052F';        // deep purple for text
-const INK_SOFT = '#6E5159';   // muted purple-grey for secondary text
-const PURPLE = '#9A0024';     // royal purple: brand name, active nav item
+const INK_SOFT = '#6E5A7C';   // muted purple-grey for secondary text
+const PURPLE = '#4B087A';     // royal purple: brand name, active nav item
 const GOLD = '#F7B900';       // active item accent
-const WASH = '#FBF0F2';       // hover fill (light lavender tint)
-const LINE = '#E8C3CC';       // soft lavender borders
+const WASH = '#F6EAF9';       // hover fill (light lavender tint)
+const LINE = '#D9B4E8';       // soft lavender borders
 const PAPER = '#FFF5E8';      // ivory background
 
 const NAV = [
@@ -43,7 +43,7 @@ const DEFAULT_STORE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA 
 
 export default function AdminShell({
   admin,
-  logo = '/logo.png?v=2',
+  logo = '/logo.png?v=3',
   storeName = DEFAULT_STORE_NAME,
   children,
 }) {
@@ -83,7 +83,7 @@ export default function AdminShell({
         >
           <Link href="/admin" className="inline-flex items-center justify-center">
             <Image
-              src={logo || '/logo.png?v=2'}
+              src={logo || '/logo.png?v=3'}
               alt={storeName}
               width={180}
               height={60}
@@ -180,7 +180,7 @@ export default function AdminShell({
           </button>
           <Link href="/admin" className="flex items-center gap-2">
             <Image
-              src={logo || '/logo.png?v=2'}
+              src={logo || '/logo.png?v=3'}
               alt={storeName}
               width={120}
               height={40}

@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 const WishlistContext = createContext(null);
 const STORAGE_KEY = 'lb_wishlist_v1';
 
-// Palette: #9A0024 #F7B900 #FFF5E8 #24052F #E8C3CC
+// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
 const toastStyle = {
   fontSize: '13px',
   fontWeight: 600,
@@ -38,13 +38,13 @@ export function WishlistProvider({ children }) {
     setWishlist((prev) => (prev.includes(productId) ? prev : [...prev, productId]));
     toast.success('Added to wishlist', {
       style: toastStyle,
-      iconTheme: { primary: '#9A0024', secondary: '#FFF5E8' },
+      iconTheme: { primary: '#4B087A', secondary: '#FFF5E8' },
     });
   }, []);
 
   const removeFromWishlist = useCallback((productId) => {
     setWishlist((prev) => prev.filter((id) => id !== productId));
-    toast('Removed from wishlist', { icon: '💔', style: { ...toastStyle, borderLeftColor: '#E8C3CC' } });
+    toast('Removed from wishlist', { icon: '💔', style: { ...toastStyle, borderLeftColor: '#D9B4E8' } });
   }, []);
 
   const toggleWishlist = useCallback((productId) => {
