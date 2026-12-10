@@ -322,7 +322,7 @@ export default function CheckoutPage() {
           amount: orderData.order.amount,
           currency: 'INR',
           name: process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS',
-          image: '/logo.png?v=3',
+          image: '/new-logo.png',
           order_id: orderData.order.id,
           prefill: { name: form.name, contact: form.phone, email: form.email },
           theme: { color: '#4B087A' },

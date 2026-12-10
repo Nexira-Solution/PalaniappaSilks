@@ -68,8 +68,8 @@ export default function AdminDiscountsPage() {
       isActive: true,
       type: form.type,
       value: Number(form.value),
-      startsAt: form.startsAt || null,
-      endsAt: form.endsAt || null,
+      startsAt: form.startsAt ? new Date(form.startsAt).toISOString() : null,
+      endsAt: form.endsAt ? new Date(form.endsAt).toISOString() : null,
     });
     if (ok) setForm(EMPTY_FORM);
   }

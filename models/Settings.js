@@ -34,8 +34,8 @@ const SettingsSchema = new mongoose.Schema(
   {
     key: { type: String, required: true, unique: true },
     storeName: { type: String, default: () => process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS' },
-    logo: { type: String, default: '/logo.png?v=3' },
-    favicon: { type: String, default: '/logo.png?v=3' },
+    logo: { type: String, default: '/new-logo.png' },
+    favicon: { type: String, default: '/new-favicon.png' },
     whatsapp: { type: String },
     instagram: { type: String },
     address: { type: String },

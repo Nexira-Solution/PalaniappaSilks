@@ -6,7 +6,7 @@ import { liveDiscountQuery } from '@/lib/discount';
 
 // Rebuilt at most every 5 minutes; the admin product API also calls
 // revalidatePath('/discounts') on every save, so changes show up instantly.
-export const revalidate = 300;
+export const revalidate = 30;
 
 export const metadata = {
   title: 'Discount Offers',

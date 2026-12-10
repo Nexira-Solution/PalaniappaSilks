@@ -263,7 +263,7 @@ export default function Navbar({
   categories = [],
   products = [],
   whatsappNumber = DEFAULT_WHATSAPP_NUMBER,
-  logo = '/logo.png?v=3',
+  logo = '/new-logo.png',
   storeName = STORE_NAME,
 }) {
   const [query, setQuery] = useState('');
@@ -463,7 +463,7 @@ export default function Navbar({
               <div className="relative w-36 h-14 sm:w-48 sm:h-20">
                 {/* `sizes` stops Next from generating huge srcset variants for a small logo */}
                 <Image
-                  src={logo || '/logo.png?v=3'}
+                  src={logo || '/new-logo.png'}
                   alt={storeName}
                   fill
                   sizes="(min-width: 640px) 192px, 144px"
@@ -554,7 +554,7 @@ export default function Navbar({
           >
             <div className="relative w-32 h-12">
               <Image
-                src={logo || '/logo.png?v=3'}
+                src={logo || '/new-logo.png'}
                 alt={storeName}
                 fill
                 sizes="128px"

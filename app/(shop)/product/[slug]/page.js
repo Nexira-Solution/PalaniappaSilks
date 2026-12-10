@@ -7,7 +7,7 @@ import ProductClient from './ProductClient';
 // ISR: served from the CDN, regenerated in the background at most every 10 minutes.
 // (Was 60s, which re-ran the DB queries up to 1,440 times a day per product.)
 // For instant updates, call revalidatePath(`/product/${slug}`) when admin saves a product.
-export const revalidate = 600;
+export const revalidate = 60;
 
 // generateMetadata() and the page both need the same data. cache() makes the
 // DB queries run once per render instead of twice.

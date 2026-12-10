@@ -27,7 +27,7 @@ const DEFAULT_DESCRIPTION =
   `Shop online at ${SITE_NAME} (P.E.PALANIAPPA MUDALIAR & SONS), 39, Mariamman Kovil Street, Kolathur, Tamil Nadu - 636303, India. Quality collections and fast delivery across India.`;
 
 function resolveAssetUrl(pathOrUrl) {
-  if (!pathOrUrl) return `${SITE_URL}/logo.png?v=3`;
+  if (!pathOrUrl) return `${SITE_URL}/new-logo.png`;
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
   return `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
 }
@@ -37,7 +37,7 @@ export async function generateMetadata() {
 
   const title = settings?.seoTitle || DEFAULT_TITLE;
   const description = settings?.seoDescription || DEFAULT_DESCRIPTION;
-  const favicon = settings?.favicon || '/logo.png?v=3';
+  const favicon = settings?.favicon || '/new-favicon.png';
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -111,7 +111,7 @@ export const viewport = {
 export default async function RootLayout({ children }) {
   const settings = await getSiteSettings();
   const siteName = settings?.storeName || SITE_NAME;
-  const logoUrl = resolveAssetUrl(settings?.logo || '/logo.png?v=3');
+  const logoUrl = resolveAssetUrl(settings?.logo || '/new-logo.png');
 
   // Site-wide structured data: Organization + WebSite (enables sitelinks / brand knowledge panel)
   const jsonLd = {

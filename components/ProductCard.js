@@ -1,11 +1,12 @@
 'use client';
 
-import { memo, useCallback, useState } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { MoreVertical, Heart, Bell } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
+import { applyDiscount, isDiscountLive } from '@/lib/discount';
 import { getVariantTotalStock } from '@/lib/stock';
 import { useWishlist } from '@/components/WhishlistContext'; // adjust path as needed
 
@@ -26,12 +27,32 @@ function ProductCard({ product, priority = false }) {
   const variant = product.variants?.[0];
   const image = variant?.images?.[0] || '/placeholder.png';
 
-  // Discount section: toCardProduct(p, { discount: true }) adds `discountPrice`
-  // and an `href` ending in ?src=discount. Every other page leaves both empty,
-  // so the card shows the original price there.
+  // Re-check live discount window on mount and at start/expiry boundaries so
+  // cached pages switch to the discount price while active and revert to the
+  // actual price the moment it expires.
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    tick();
+    const d = product.discount;
+    if (!d?.isActive) return;
+    const current = Date.now();
+    const timers = [];
+    for (const boundary of [d.startsAt, d.endsAt]) {
+      if (!boundary) continue;
+      const ms = new Date(boundary).getTime() - current;
+      if (ms > 0 && ms < 2147483647) timers.push(setTimeout(tick, ms + 50));
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [product.discount]);
+
   const regularPrice = product.basePrice || variant?.price || 0;
-  const isDiscount = product.discountPrice != null && product.discountPrice < regularPrice;
-  const price = isDiscount ? product.discountPrice : regularPrice;
+  const liveDiscountPrice = product.discount
+    ? (now ? (isDiscountLive(product, now) ? applyDiscount(regularPrice, product.discount) : null)
+      : (product.discountPrice != null ? product.discountPrice : (isDiscountLive(product) ? applyDiscount(regularPrice, product.discount) : null)))
+    : (product.discountPrice ?? null);
+  const isDiscount = liveDiscountPrice != null && liveDiscountPrice < regularPrice;
+  const price = isDiscount ? liveDiscountPrice : regularPrice;
   const compareAt = isDiscount ? regularPrice : (variant?.compareAtPrice || 0);
   const hasOffer = compareAt > price;
   const discountPct = hasOffer ? Math.round(((compareAt - price) / compareAt) * 100) : 0;

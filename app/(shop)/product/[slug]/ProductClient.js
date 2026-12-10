@@ -63,25 +63,34 @@ export default function ProductClient({ data }) {
   const [activeShawlId, setActiveShawlId] = useState('');
   const [qty, setQty] = useState(1);
   const [mounted, setMounted] = useState(false);
+  const [now, setNow] = useState(null);
   const [lightboxImg, setLightboxImg] = useState(null);
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [paused, setPaused] = useState(false);
-  // true when the customer opened this page from the Discounts section (?src=discount).
-  // Read from the URL in the browser so the product page itself stays cacheable.
-  const [fromDiscount, setFromDiscount] = useState(false);
 
   // Same id the product cards use, so the heart state matches everywhere
   const wished = isWishlisted(product._id);
 
   useEffect(() => {
     setMounted(true);
-    setFromDiscount(new URLSearchParams(window.location.search).get('src') === 'discount');
-  }, []);
+    const tick = () => setNow(new Date());
+    tick();
+    const d = product.discount;
+    if (!d?.isActive) return;
+    const current = Date.now();
+    const timers = [];
+    for (const boundary of [d.startsAt, d.endsAt]) {
+      if (!boundary) continue;
+      const ms = new Date(boundary).getTime() - current;
+      if (ms > 0 && ms < 2147483647) timers.push(setTimeout(tick, ms + 50));
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [product.discount]);
 
-  // Offer price only when they came from the Discounts section AND the discount is still live.
-  // Everywhere else the original price is used.
-  const useDiscount = fromDiscount && isDiscountLive(product);
+  // Apply live discount automatically while it is active; once expired,
+  // revert to the actual product price.
+  const useDiscount = now ? isDiscountLive(product, now) : isDiscountLive(product);
   const priceSource = useDiscount ? 'discount' : 'regular';
 
   const images = activeVariant?.images || [];

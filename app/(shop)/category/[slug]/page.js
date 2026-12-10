@@ -66,7 +66,7 @@ const getCategoryPageData = unstable_cache(
     const [products, total] = await Promise.all([
       Product.find(query)
         // Only what the card needs, and only the first variant
-        .select({ slug: 1, name: 1, basePrice: 1, variants: { $slice: 1 } })
+        .select({ slug: 1, name: 1, basePrice: 1, discount: 1, variants: { $slice: 1 } })
         .sort({ ...SORT_MAP[apiSort], _id: -1 }) // _id keeps page order stable
         .skip((page - 1) * PAGE_SIZE)
         .limit(PAGE_SIZE)
@@ -91,7 +91,7 @@ const getCategoryPageData = unstable_cache(
     };
   },
   ['category-page'],
-  { revalidate: 600, tags: ['products', 'categories'] }
+  { revalidate: 60, tags: ['products', 'categories'] }
 );
 
 function parseParams(sp) {

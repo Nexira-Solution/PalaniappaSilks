@@ -43,7 +43,7 @@ const DEFAULT_STORE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA 
 
 export default function AdminShell({
   admin,
-  logo = '/logo.png?v=3',
+  logo = '/new-logo.png',
   storeName = DEFAULT_STORE_NAME,
   children,
 }) {
@@ -83,7 +83,7 @@ export default function AdminShell({
         >
           <Link href="/admin" className="inline-flex items-center justify-center">
             <Image
-              src={logo || '/logo.png?v=3'}
+              src={logo || '/new-logo.png'}
               alt={storeName}
               width={180}
               height={60}
@@ -180,7 +180,7 @@ export default function AdminShell({
           </button>
           <Link href="/admin" className="flex items-center gap-2">
             <Image
-              src={logo || '/logo.png?v=3'}
+              src={logo || '/new-logo.png'}
               alt={storeName}
               width={120}
               height={40}

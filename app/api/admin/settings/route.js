@@ -52,8 +52,8 @@ export async function GET() {
   if (!settings) {
     settings = await Settings.create({ key: 'global' });
   } else if (!settings.logo || !settings.favicon) {
-    if (!settings.logo) settings.logo = '/logo.png?v=3';
-    if (!settings.favicon) settings.favicon = '/logo.png?v=3';
+    if (!settings.logo) settings.logo = '/new-logo.png';
+    if (!settings.favicon) settings.favicon = '/new-favicon.png';
     await settings.save();
   }
   return NextResponse.json({ settings });
@@ -64,8 +64,8 @@ export const PUT = requireAdmin(async (req) => {
   const body = await req.json();
   if ('stateShipping' in body) body.stateShipping = sanitizeStateShipping(body.stateShipping);
   if ('liveStreams' in body) body.liveStreams = sanitizeLiveStreams(body.liveStreams);
-  if ('logo' in body) body.logo = String(body.logo || '').trim() || '/logo.png?v=3';
-  if ('favicon' in body) body.favicon = String(body.favicon || '').trim() || '/logo.png?v=3';
+  if ('logo' in body) body.logo = String(body.logo || '').trim() || '/new-logo.png';
+  if ('favicon' in body) body.favicon = String(body.favicon || '').trim() || '/new-favicon.png';
   const settings = await Settings.findOneAndUpdate({ key: 'global' }, body, { new: true, upsert: true });
   revalidateTag('settings');
   revalidatePath('/', 'layout');

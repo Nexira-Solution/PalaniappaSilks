@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [logo, setLogo] = useState('/logo.png?v=3');
+  const [logo, setLogo] = useState('/new-logo.png');
   const [storeName, setStoreName] = useState(process.env.NEXT_PUBLIC_SITE_NAME || 'P.E.PALANIAPPA SILKS');
   const router = useRouter();
 
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
       <form onSubmit={submit} className="w-full max-w-[340px]">
         <div className="text-center mb-8">
           <Image
-            src={logo || '/logo.png?v=3'}
+            src={logo || '/new-logo.png'}
             alt={storeName}
             width={180}
             height={60}

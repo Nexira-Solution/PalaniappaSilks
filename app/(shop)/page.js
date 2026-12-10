@@ -26,7 +26,7 @@ import { ArrowRight, Tag } from 'lucide-react';
 // discount changes show instantly. The category API routes now call
 // revalidatePath('/') too. For other admin changes (banners, combos, reels,
 // reviews) call revalidatePath('/') in those API routes as well.
-export const revalidate = 600;
+export const revalidate = 30;
 
 // Design tokens: shared purple / gold / ivory theme
 // Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8

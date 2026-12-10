@@ -48,7 +48,7 @@ export default async function Footer() {
     getCategories(),
   ]);
   const storeName = settings.storeName || STORE_NAME;
-  const logo = settings.logo || '/logo.png?v=3';
+  const logo = settings.logo || '/new-logo.png';
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP || settings.whatsapp || DEFAULT_WHATSAPP;
   const email = settings.email || EMAIL;
   const phones = settings.phone ? [settings.phone] : PHONES;

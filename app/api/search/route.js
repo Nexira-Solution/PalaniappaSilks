@@ -18,6 +18,6 @@ export async function GET(req) {
     ]
   })
     .limit(20)
-    .select('name slug basePrice variants');
+    .select('name slug basePrice discount variants');
   return NextResponse.json({ products });
 }

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { dbConnect } from '@/lib/mongodb';
 import Product from '@/models/Product';
 import Combo from '@/models/Combo';
+import { isDiscountLive } from '@/lib/discount';
 
 // POST /api/cart/validate-stock
 // body: { items: [{ productId, variantId, size, qty, name, isCombo, comboId,
@@ -30,6 +31,7 @@ function lineRef(item) {
     zipType: item.zipType,
     pantOption: item.pantOption,
     shawlOption: item.shawlOption,
+    priceSource: item.priceSource,
     name: item.name,
   };
 }
@@ -246,6 +248,11 @@ export async function POST(req) {
 
     if (!product || !product.isActive) {
       issues.push(makeIssue(item, 'unavailable'));
+      continue;
+    }
+
+    if (item.priceSource === 'discount' && !isDiscountLive(product)) {
+      issues.push(makeIssue(item, 'discount_ended'));
       continue;
     }
 
