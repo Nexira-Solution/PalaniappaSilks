@@ -62,6 +62,24 @@ export async function GET() {
 export const PUT = requireAdmin(async (req) => {
   await dbConnect();
   const body = await req.json();
+  if ('taxEnabled' in body) body.taxEnabled = body.taxEnabled === true;
+  if ('taxCalculationType' in body && !['percentage', 'fixed'].includes(body.taxCalculationType)) {
+    return NextResponse.json({ error: 'Tax calculation type must be percentage or fixed' }, { status: 400 });
+  }
+  if ('taxPercentage' in body) {
+    const taxPercentage = Number(body.taxPercentage);
+    if (!Number.isFinite(taxPercentage) || taxPercentage < 0 || taxPercentage > 100) {
+      return NextResponse.json({ error: 'Tax percentage must be between 0 and 100' }, { status: 400 });
+    }
+    body.taxPercentage = Math.round((taxPercentage + Number.EPSILON) * 100) / 100;
+  }
+  if ('taxAmount' in body) {
+    const taxAmount = Number(body.taxAmount);
+    if (!Number.isFinite(taxAmount) || taxAmount < 0) {
+      return NextResponse.json({ error: 'Tax amount must be a non-negative number' }, { status: 400 });
+    }
+    body.taxAmount = Math.round((taxAmount + Number.EPSILON) * 100) / 100;
+  }
   if ('stateShipping' in body) body.stateShipping = sanitizeStateShipping(body.stateShipping);
   if ('liveStreams' in body) body.liveStreams = sanitizeLiveStreams(body.liveStreams);
   if ('logo' in body) body.logo = String(body.logo || '').trim() || '/new-logo.png';

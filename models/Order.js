@@ -63,7 +63,12 @@ const OrderItemSchema = new mongoose.Schema(
     shawlOption: { type: AddonSelectionSchema, default: null },
     // Only set for color-pack combo lines
     packDetails: { type: PackDetailsSchema, default: null },
-    price: Number, // unit price INCLUDING pant/shawl add-ons and option extras
+    price: Number, // Inclusive unit selling price, including options and tax
+    basePrice: { type: Number, default: 0 },
+    taxAmount: { type: Number, default: 0 },
+    taxType: { type: String, enum: ['percentage', 'fixed'], default: 'percentage' },
+    taxPercentage: { type: Number, default: 0 },
+    fixedTaxAmount: { type: Number, default: 0 },
     // FIX: priceSource was missing, so it was dropped on save.
     priceSource: { type: String, enum: ['regular', 'discount'], default: 'regular' },
     qty: Number
@@ -89,6 +94,17 @@ const OrderSchema = new mongoose.Schema(
       landmark: String
     },
     subtotal: Number,
+    taxBreakdown: {
+      baseAmount: { type: Number, default: 0 },
+      taxAmount: { type: Number, default: 0 },
+      inclusiveAmount: { type: Number, default: 0 }
+    },
+    taxSettingsSnapshot: {
+      enabled: { type: Boolean, default: false },
+      calculationType: { type: String, enum: ['percentage', 'fixed'], default: 'percentage' },
+      percentage: { type: Number, default: 0 },
+      fixedAmount: { type: Number, default: 0 }
+    },
     discount: { type: Number, default: 0 },
     couponCode: { type: String, default: '' },
     shippingFee: { type: Number, default: 0 },

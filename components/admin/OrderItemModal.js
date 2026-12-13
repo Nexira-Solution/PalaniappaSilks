@@ -1,7 +1,7 @@
 'use client';
 
 import { X } from 'lucide-react';
-import { formatINR } from '@/lib/utils';
+import { formatINRPrecise } from '@/lib/utils';
 
 // Design tokens — same teal / gold / cream system as the rest of the site.
 // Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
@@ -89,18 +89,20 @@ export default function OrderItemModal({ item, image, categoryName, productSku, 
           {item.pantOption?.name && (
             <p>
               <span style={{ color: INK_SOFT }}>Pant:</span> {item.pantOption.name}
-              {item.pantOption.price > 0 && ` (+${formatINR(item.pantOption.price)})`}
+              {item.pantOption.price > 0 && ` (+${formatINRPrecise(item.pantOption.price)})`}
             </p>
           )}
           {item.shawlOption?.name && (
             <p>
               <span style={{ color: INK_SOFT }}>Shawl:</span> {item.shawlOption.name}
-              {item.shawlOption.price > 0 && ` (+${formatINR(item.shawlOption.price)})`}
+              {item.shawlOption.price > 0 && ` (+${formatINRPrecise(item.shawlOption.price)})`}
             </p>
           )}
           <p><span style={{ color: INK_SOFT }}>Quantity ordered:</span> {item.qty}</p>
-          <p><span style={{ color: INK_SOFT }}>Price:</span> {formatINR(item.price)} each</p>
-          <p><span style={{ color: INK_SOFT }}>Subtotal:</span> {formatINR(item.price * item.qty)}</p>
+          <p><span style={{ color: INK_SOFT }}>Product amount (excluding tax):</span> {formatINRPrecise(item.basePrice ?? item.price)} each</p>
+          <p><span style={{ color: INK_SOFT }}>Tax:</span> {formatINRPrecise(item.taxAmount || 0)} each</p>
+          <p><span style={{ color: INK_SOFT }}>Price (including tax):</span> {formatINRPrecise(item.price)} each</p>
+          <p><span style={{ color: INK_SOFT }}>Subtotal:</span> {formatINRPrecise(item.price * item.qty)}</p>
           {productSku && <p><span style={{ color: INK_SOFT }}>Product SKU:</span> {productSku}</p>}
           {item.sku && <p><span style={{ color: INK_SOFT }}>Size SKU:</span> {item.sku}</p>}
           {item.pantOption?.sku && <p><span style={{ color: INK_SOFT }}>Pant SKU:</span> {item.pantOption.sku}</p>}

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart, cartKey, formatSelections } from '@/components/CartContext';
-import { formatINR } from '@/lib/utils';
+import { formatINRPrecise } from '@/lib/utils';
 import { Trash2, ShoppingBag } from 'lucide-react';
 
 // Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
@@ -16,7 +16,7 @@ const PAPER = '#FFF5E8';      // ivory
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default function CartPage() {
-  const { items, updateQty, removeItem, subtotal } = useCart();
+  const { items, updateQty, removeItem, subtotal, taxBreakdown, taxLoading, taxError } = useCart();
 
   if (items.length === 0) {
     return (
@@ -73,7 +73,7 @@ export default function CartPage() {
                   </p>
                 )}
                 <p className="text-sm mt-1.5" style={{ color: PURPLE }}>
-                  {formatINR(item.price)}
+                  {formatINRPrecise(item.price)}
                   {item.priceSource === 'discount' && (
                     <span
                       className="ml-2 text-[10px] uppercase tracking-wider px-1.5 py-0.5"
@@ -121,17 +121,43 @@ export default function CartPage() {
 
               {/* Line total */}
               <p className="text-sm shrink-0 self-start pt-0.5" style={{ color: INK }}>
-                {formatINR(item.price * item.qty)}
+                {formatINRPrecise(item.price * item.qty)}
               </p>
             </div>
           );
         })}
       </div>
 
-      {/* Subtotal card */}
-      <div className="flex items-center justify-between pt-6 mt-2">
-        <span className="text-sm" style={{ color: INK_SOFT }}>Subtotal</span>
-        <span className="text-lg" style={{ color: PURPLE, fontFamily: FONT_SERIF }}>{formatINR(subtotal)}</span>
+      {/* Tax is calculated by the backend from each inclusive selling price. */}
+      <div className="pt-6 mt-2 space-y-2 text-sm">
+        {taxError ? (
+          <p role="alert" style={{ color: '#B0503A' }}>{taxError}</p>
+        ) : taxLoading || !taxBreakdown ? (
+          <p style={{ color: INK_SOFT }}>Loading tax breakdown…</p>
+        ) : (
+          <>
+            <div className="flex items-center justify-between">
+              <span style={{ color: INK_SOFT }}>Product Price (excluding tax)</span>
+              <span style={{ color: INK }}>{formatINRPrecise(taxBreakdown.baseAmount)}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span style={{ color: INK_SOFT }}>Tax Amount</span>
+              <span style={{ color: INK }}>{formatINRPrecise(taxBreakdown.taxAmount)}</span>
+            </div>
+            <div className="flex items-center justify-between pt-2" style={{ borderTop: `1px solid ${LINE}` }}>
+              <span style={{ color: INK_SOFT }}>Subtotal (including tax)</span>
+              <span className="text-lg" style={{ color: PURPLE, fontFamily: FONT_SERIF }}>{formatINRPrecise(subtotal)}</span>
+            </div>
+          </>
+        )}
+        <div className="flex items-center justify-between">
+          <span style={{ color: INK_SOFT }}>Shipping Charges</span>
+          <span style={{ color: INK_SOFT }}>Calculated at checkout</span>
+        </div>
+        <div className="flex items-center justify-between pt-2 font-semibold" style={{ borderTop: `1px solid ${LINE}` }}>
+          <span style={{ color: INK }}>Grand Total</span>
+          <span style={{ color: PURPLE }}>Calculated at checkout</span>
+        </div>
       </div>
 
       {/* Checkout CTA */}

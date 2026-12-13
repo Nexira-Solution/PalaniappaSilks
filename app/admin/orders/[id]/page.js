@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
-import { formatINR } from '@/lib/utils';
+import { formatINR, formatINRPrecise } from '@/lib/utils';
 import { buildProductIndex, resolveOrderItem } from '@/lib/orderItemResolver';
 import OrderItemModal from '@/components/admin/OrderItemModal';
 
@@ -187,11 +187,18 @@ export default function AdminOrderDetailPage() {
                   )}
                 </span>
               </span>
-              <span>{formatINR(item.price * item.qty)}</span>
+              <span>{formatINRPrecise(item.price * item.qty)}</span>
             </button>
           );
         })}
-        <div className="flex justify-between font-bold mt-2 border-t pt-2"><span>Total</span><span>{formatINR(order.total)}</span></div>
+        <div className="mt-3 border-t pt-3 space-y-1.5 text-sm">
+          <div className="flex justify-between"><span>Product Amount (excluding tax)</span><span>{formatINRPrecise(order.taxBreakdown?.baseAmount ?? order.subtotal)}</span></div>
+          <div className="flex justify-between"><span>Tax Amount</span><span>{formatINRPrecise(order.taxBreakdown?.taxAmount || 0)}</span></div>
+          <div className="flex justify-between"><span>Product Total (including tax)</span><span>{formatINRPrecise(order.subtotal)}</span></div>
+          {order.discount > 0 && <div className="flex justify-between"><span>Discount</span><span>−{formatINRPrecise(order.discount)}</span></div>}
+          <div className="flex justify-between"><span>Shipping</span><span>{order.shippingFee ? formatINRPrecise(order.shippingFee) : 'Free'}</span></div>
+          <div className="flex justify-between font-bold border-t pt-2"><span>Grand Total</span><span>{formatINRPrecise(order.total)}</span></div>
+        </div>
       </div>
 
       <div className="card-soft p-5 mb-4">

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { formatINR } from '@/lib/utils';
+import { formatINR, formatINRPrecise } from '@/lib/utils';
 import { buildProductIndex, resolveOrderItem } from '@/lib/orderItemResolver';
 import OrderItemModal from '@/components/admin/OrderItemModal';
 
@@ -313,7 +313,12 @@ export default function AdminOrdersPage() {
                   <td className="p-3 text-xs text-brand-ink/60">
                     {[...o.categoryIds].map((cid) => categoryName(cid)).filter(Boolean).join(', ') || '—'}
                   </td>
-                  <td className="p-3">{formatINR(o.total)}</td>
+                  <td className="p-3">
+                    <span className="block">{formatINR(o.total)}</span>
+                    <span className="block text-xs text-brand-ink/50">Product {formatINRPrecise(o.taxBreakdown?.baseAmount ?? o.subtotal)}</span>
+                    <span className="block text-xs text-brand-ink/50">Tax {formatINRPrecise(o.taxBreakdown?.taxAmount || 0)} · Products incl. tax {formatINRPrecise(o.subtotal)}</span>
+                    <span className="block text-xs text-brand-ink/50">Shipping {o.shippingFee ? formatINRPrecise(o.shippingFee) : 'Free'}</span>
+                  </td>
                   <td className="p-3 capitalize">{o.paymentStatus}</td>
                   <td className="p-3 capitalize">{o.status}</td>
                   <td className="p-3 text-xs text-brand-ink/50">{new Date(o.createdAt).toLocaleDateString('en-IN')}</td>

@@ -127,6 +127,9 @@ function mergeLine(list, item) {
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [loaded, setLoaded] = useState(false);
+  const [taxBreakdown, setTaxBreakdown] = useState(null);
+  const [taxLoading, setTaxLoading] = useState(false);
+  const [taxError, setTaxError] = useState('');
 
   // Always holds the latest cart so actions can compute the result and show
   // the right toast synchronously (no side effects inside state updaters,
@@ -156,6 +159,45 @@ export function CartProvider({ children }) {
     } catch {
       // storage full or blocked (e.g. private mode): keep working in memory
     }
+  }, [items, loaded]);
+
+  useEffect(() => {
+    if (!loaded) return undefined;
+    if (items.length === 0) {
+      setTaxBreakdown({ lines: [], baseAmount: 0, taxAmount: 0, inclusiveAmount: 0 });
+      setTaxError('');
+      setTaxLoading(false);
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    setTaxLoading(true);
+    setTaxError('');
+    setTaxBreakdown(null);
+    fetch('/api/tax/breakdown', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: items.map((item) => ({ key: cartKey(item), price: item.price, qty: item.qty })),
+      }),
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not calculate tax breakdown');
+        setTaxBreakdown(data);
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          setTaxError(error.message || 'Could not calculate tax breakdown');
+          setTaxBreakdown(null);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setTaxLoading(false);
+      });
+
+    return () => controller.abort();
   }, [items, loaded]);
 
   const addItem = useCallback((item) => {
@@ -253,8 +295,7 @@ export function CartProvider({ children }) {
     });
   }, [commit]);
 
-  // Memoized so components using useCart() only re-render when the cart changes,
-  // not every time the provider re-renders.
+  // Memoized so cart consumers re-render only when cart contents or tax data changes.
   const value = useMemo(() => {
     const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
     const count = items.reduce((s, i) => s + i.qty, 0);
@@ -263,6 +304,9 @@ export function CartProvider({ children }) {
 
     return {
       items,
+      taxBreakdown,
+      taxLoading,
+      taxError,
       addItem,
       addItems,
       updateQty,
@@ -273,7 +317,7 @@ export function CartProvider({ children }) {
       count,
       totalPieces,
     };
-  }, [items, addItem, addItems, updateQty, removeItem, setItemStock, clearCart]);
+  }, [items, taxBreakdown, taxLoading, taxError, addItem, addItems, updateQty, removeItem, setItemStock, clearCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

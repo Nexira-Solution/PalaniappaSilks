@@ -26,11 +26,12 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Please select a valid delivery state' }, { status: 400 });
     }
 
-    const { subtotal, discount, shippingFee, total } = await buildOrderItemsAndTotals(
+    const calculation = await buildOrderItemsAndTotals(
       items,
       couponCode,
       shippingAddress.state
     );
+    const { subtotal, discount, shippingFee, total } = calculation;
 
     if (process.env.NODE_ENV !== 'production') {
       console.log('CREATE-ORDER DEBUG', {
@@ -79,7 +80,18 @@ export async function POST(req) {
       items,
       customer,
       shippingAddress,
-      couponCode: couponCode || ''
+      couponCode: couponCode || '',
+      calculationSnapshot: {
+        orderItems: calculation.orderItems,
+        stockUpdateItems: calculation.stockUpdateItems,
+        subtotal: calculation.subtotal,
+        taxBreakdown: calculation.taxBreakdown,
+        taxSettingsSnapshot: calculation.taxSettingsSnapshot,
+        discount: calculation.discount,
+        appliedCoupon: calculation.appliedCoupon,
+        shippingFee: calculation.shippingFee,
+        total: calculation.total
+      }
     });
 
     return NextResponse.json({ order: rzpOrder, keyId: process.env.RAZORPAY_KEY_ID, total });

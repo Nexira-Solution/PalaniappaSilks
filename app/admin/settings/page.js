@@ -22,6 +22,10 @@ export default function AdminSettingsPage() {
       .then((d) =>
         setForm({
           ...d.settings,
+          taxEnabled: d.settings.taxEnabled ?? false,
+          taxCalculationType: d.settings.taxCalculationType ?? 'percentage',
+          taxPercentage: d.settings.taxPercentage ?? 0,
+          taxAmount: d.settings.taxAmount ?? 0,
           stateShipping: d.settings.stateShipping || [],
           liveStreams: {
             yesterday: { title: '', url: '', ...d.settings.liveStreams?.yesterday },
@@ -49,8 +53,9 @@ export default function AdminSettingsPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form)
     });
+    const data = await res.json();
     if (res.ok) toast.success('Settings saved');
-    else toast.error('Could not save settings');
+    else toast.error(data.error || 'Could not save settings');
   }
 
   function addStateRule() {
@@ -98,6 +103,62 @@ export default function AdminSettingsPage() {
     <div className="max-w-3xl">
       <h1 className="font-display text-2xl font-bold text-brand-magenta mb-5">Store Settings</h1>
       <form onSubmit={submit} className="card-soft p-5 space-y-3">
+        <div className="pt-1">
+          <h2 className="font-semibold text-sm">Tax Settings</h2>
+          <p className="text-xs text-brand-ink/50 mb-3">
+            Product selling prices already include any configured tax.
+          </p>
+          <label className="flex items-center gap-2 text-sm font-medium">
+            <input
+              type="checkbox"
+              checked={form.taxEnabled}
+              onChange={(e) => setForm({ ...form, taxEnabled: e.target.checked })}
+            />
+            Enable Tax
+          </label>
+          <div className="mt-3">
+            <label className="text-sm font-medium" htmlFor="taxCalculationType">Tax Calculation Type</label>
+            <select
+              id="taxCalculationType"
+              className="w-full border rounded-lg px-3 py-2 text-sm mt-1"
+              value={form.taxCalculationType}
+              onChange={(e) => setForm({ ...form, taxCalculationType: e.target.value })}
+            >
+              <option value="percentage">Percentage (%)</option>
+              <option value="fixed">Fixed Amount (₹)</option>
+            </select>
+          </div>
+          {form.taxCalculationType === 'percentage' ? (
+            <div className="mt-3">
+              <label className="text-sm font-medium" htmlFor="taxPercentage">Tax Percentage</label>
+              <input
+                id="taxPercentage"
+                type="number"
+                min="0"
+                max="100"
+                step="0.01"
+                placeholder="Enter tax percentage"
+                className="w-full border rounded-lg px-3 py-2 text-sm mt-1"
+                value={form.taxPercentage}
+                onChange={(e) => setForm({ ...form, taxPercentage: e.target.value === '' ? '' : Number(e.target.value) })}
+              />
+            </div>
+          ) : (
+            <div className="mt-3">
+              <label className="text-sm font-medium" htmlFor="taxAmount">Tax Amount (₹)</label>
+              <input
+                id="taxAmount"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Enter tax amount"
+                className="w-full border rounded-lg px-3 py-2 text-sm mt-1"
+                value={form.taxAmount}
+                onChange={(e) => setForm({ ...form, taxAmount: e.target.value === '' ? '' : Number(e.target.value) })}
+              />
+            </div>
+          )}
+        </div>
         <div>
           <label className="text-sm font-medium">Store Name</label>
           <input className="w-full border rounded-lg px-3 py-2 text-sm mt-1" value={form.storeName || ''} onChange={(e) => setForm({ ...form, storeName: e.target.value })} />

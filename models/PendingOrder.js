@@ -11,7 +11,12 @@ const PendingOrderSchema = new mongoose.Schema({
   customer: { type: mongoose.Schema.Types.Mixed, required: true },
   shippingAddress: { type: mongoose.Schema.Types.Mixed, required: true },
   couponCode: { type: String, default: '' },
+  calculationSnapshot: { type: mongoose.Schema.Types.Mixed, default: null },
   createdAt: { type: Date, default: Date.now, expires: 60 * 60 * 24 }
 });
+
+if (process.env.NODE_ENV !== 'production' && mongoose.models.PendingOrder) {
+  delete mongoose.models.PendingOrder;
+}
 
 export default mongoose.models.PendingOrder || mongoose.model('PendingOrder', PendingOrderSchema);

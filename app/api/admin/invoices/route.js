@@ -5,7 +5,9 @@ import Product from '@/models/Product';
 import Combo from '@/models/Combo';
 import Order from '@/models/Order';
 import Invoice from '@/models/Invoice';
+import Settings from '@/models/Settings';
 import { buildOps, applyOps, rollbackOps } from '@/lib/stockDeduct';
+import { calculateTaxBreakdown, roundCurrency, TaxCalculationError } from '@/lib/tax';
 
 // TODO: add your admin session check at the top of GET / POST / PUT / DELETE.
 
@@ -73,10 +75,39 @@ function ensureIndexes() {
 const errStatus = (e) => (e.code === 'INSUFFICIENT_STOCK' ? 409 : 400);
 
 function money(items, discount, shippingFee) {
-  const subtotal = items.reduce((s, i) => s + num(i.price) * num(i.qty), 0);
-  const d = Math.max(0, num(discount));
-  const f = Math.max(0, num(shippingFee));
-  return { subtotal, discount: d, shippingFee: f, total: Math.max(0, subtotal - d + f) };
+  const subtotal = roundCurrency(items.reduce((s, i) => s + num(i.price) * num(i.qty), 0));
+  const d = roundCurrency(Math.max(0, num(discount)));
+  const f = roundCurrency(Math.max(0, num(shippingFee)));
+  return { subtotal, discount: d, shippingFee: f, total: roundCurrency(Math.max(0, subtotal - d + f)) };
+}
+
+async function addTaxSnapshot(lines) {
+  const settings = await Settings.findOne({ key: 'global' }).lean();
+  if (!settings) throw new Error('Store tax settings are not configured');
+
+  const breakdown = calculateTaxBreakdown(
+    lines.map((line) => ({ price: line.price, qty: line.qty })),
+    settings
+  );
+  return {
+    items: lines.map((line, index) => {
+      const taxLine = breakdown.lines[index];
+      return {
+        ...line,
+        basePrice: taxLine.basePrice,
+        taxAmount: taxLine.taxAmount,
+        taxType: taxLine.taxType,
+        taxPercentage: taxLine.taxPercentage,
+        fixedTaxAmount: taxLine.fixedTaxAmount
+      };
+    }),
+    taxBreakdown: {
+      baseAmount: breakdown.baseAmount,
+      taxAmount: breakdown.taxAmount,
+      inclusiveAmount: breakdown.inclusiveAmount
+    },
+    taxSettingsSnapshot: breakdown.taxSettings
+  };
 }
 
 function checkItems(items) {
@@ -200,7 +231,7 @@ export async function GET(req) {
       status: { $nin: ['cancelled', 'returned'] },
       paymentStatus: { $ne: 'failed' },
     })
-      .select('orderNumber customer total status paymentMethod paymentStatus createdAt')
+    .select('orderNumber customer subtotal taxBreakdown discount shippingFee total status paymentMethod paymentStatus createdAt')
       .sort({ createdAt: -1 })
       .limit(50)
       .lean();
@@ -248,9 +279,22 @@ async function fromOrder(orderId) {
       shippingAddress: order.shippingAddress,
       items: lines.map((i) => ({
         product: i.product, name: i.name, sku: i.sku, image: i.image, color: i.color, size: i.size,
-        qty: i.qty, price: i.price, details: describe(i),
+        qty: i.qty, price: i.price, basePrice: i.basePrice ?? i.price, taxAmount: i.taxAmount ?? 0,
+        taxType: i.taxType || 'percentage', taxPercentage: i.taxPercentage || 0,
+        fixedTaxAmount: i.fixedTaxAmount || 0, details: describe(i),
       })),
       subtotal: order.subtotal,
+      taxBreakdown: order.taxBreakdown || {
+        baseAmount: order.subtotal || 0,
+        taxAmount: 0,
+        inclusiveAmount: order.subtotal || 0
+      },
+      taxSettingsSnapshot: order.taxSettingsSnapshot || {
+        enabled: false,
+        calculationType: 'percentage',
+        percentage: 0,
+        fixedAmount: 0
+      },
       discount: order.discount,
       couponCode: order.couponCode,
       shippingFee: order.shippingFee,
@@ -272,9 +316,17 @@ async function createManual(b) {
   if (bad) return json({ error: bad }, 400);
 
   const { lines, maps } = await manualLines(b.items);
+  let taxSnapshot;
+  try {
+    taxSnapshot = await addTaxSnapshot(lines);
+  } catch (e) {
+    if (e instanceof TaxCalculationError) return json({ error: e.message }, 400);
+    console.error('Manual invoice tax calculation failed:', e);
+    return json({ error: 'Could not calculate invoice tax breakdown' }, 500);
+  }
   const applied = [];
   try {
-    await deduct(lines, maps, applied);
+    await deduct(taxSnapshot.items, maps, applied);
   } catch (e) {
     await rollbackOps(applied);
     return json({ error: e.message }, errStatus(e));
@@ -285,8 +337,10 @@ async function createManual(b) {
       ...f,
       invoiceNumber: `INV-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Date.now().toString().slice(-6)}`,
       source: 'manual',
-      items: lines,
-      ...money(lines, b.discount, b.shippingFee),
+      items: taxSnapshot.items,
+      taxBreakdown: taxSnapshot.taxBreakdown,
+      taxSettingsSnapshot: taxSnapshot.taxSettingsSnapshot,
+      ...money(taxSnapshot.items, b.discount, b.shippingFee),
     });
     return json(invoice, 201);
   } catch (e) {
@@ -317,7 +371,16 @@ export async function PUT(req) {
   // manual invoice
   const bad = checkItems(b.items);
   if (bad) return json({ error: bad }, 400);
-  const { lines: newLines, maps: newMaps } = await manualLines(b.items);
+  const { lines, maps: newMaps } = await manualLines(b.items);
+  let taxSnapshot;
+  try {
+    taxSnapshot = await addTaxSnapshot(lines);
+  } catch (e) {
+    if (e instanceof TaxCalculationError) return json({ error: e.message }, 400);
+    console.error('Invoice update tax calculation failed:', e);
+    return json({ error: 'Could not calculate invoice tax breakdown' }, 500);
+  }
+  const newLines = taxSnapshot.items;
   const oldMaps = await loadMaps(inv.items);
   const maps = {
     comboMap: new Map(),
@@ -346,7 +409,15 @@ export async function PUT(req) {
   try {
     const updated = await Invoice.findByIdAndUpdate(
       inv._id,
-      { $set: { ...f, items: newLines, ...money(newLines, b.discount, b.shippingFee) } },
+      {
+        $set: {
+          ...f,
+          items: newLines,
+          taxBreakdown: taxSnapshot.taxBreakdown,
+          taxSettingsSnapshot: taxSnapshot.taxSettingsSnapshot,
+          ...money(newLines, b.discount, b.shippingFee)
+        }
+      },
       { new: true }
     ).lean();
     return json(updated);

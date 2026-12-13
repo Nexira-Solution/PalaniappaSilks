@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import toast from 'react-hot-toast';
 import { useCart, cartKey, formatSelections } from '@/components/CartContext';
-import { formatINR } from '@/lib/utils';
+import { formatINR, formatINRPrecise } from '@/lib/utils';
 import { INDIAN_STATES } from '@/lib/indianStates';
 
 // Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
@@ -69,7 +69,10 @@ function toApiLine(i) {
 }
 
 export default function CheckoutPage() {
-  const { items, subtotal, totalPieces, clearCart, updateQty, removeItem, setItemStock } = useCart();
+  const {
+    items, subtotal, totalPieces, clearCart, updateQty, removeItem, setItemStock,
+    taxBreakdown, taxLoading, taxError
+  } = useCart();
   const router = useRouter();
   const [form, setForm] = useState({
     name: '', phone: '', email: '',
@@ -273,6 +276,10 @@ export default function CheckoutPage() {
     }
     if (!deliverable) { toast.error(`Sorry, we don't deliver to ${form.state} yet`); return; }
     if (items.length === 0) { toast.error('Your cart is empty'); return; }
+    if (taxLoading || !taxBreakdown || taxError) {
+      toast.error(taxError || 'Tax breakdown is still being calculated. Please wait.');
+      return;
+    }
     if (shipping === null) { toast.error('Shipping is still being calculated, please wait'); return; }
 
     setSubmitting(true);
@@ -398,7 +405,7 @@ export default function CheckoutPage() {
   }
 
   const placeOrderDisabled =
-    submitting || shippingLoading || checkingStock || applyingCoupon || shipping === null || !deliverable;
+    submitting || shippingLoading || checkingStock || applyingCoupon || taxLoading || !taxBreakdown || !!taxError || shipping === null || !deliverable;
 
   // Only show the "add ₹X more for free shipping" banner when a free-shipping
   // threshold applies (> 0, already resolved for the chosen state) and the
@@ -512,7 +519,7 @@ export default function CheckoutPage() {
                         <span className="block text-xs truncate" style={{ opacity: 0.85 }}>{selText}</span>
                       )}
                     </span>
-                    <span className="shrink-0" style={{ color: INK }}>{formatINR(i.price * i.qty)}</span>
+                    <span className="shrink-0" style={{ color: INK }}>{formatINRPrecise(i.price * i.qty)}</span>
                   </div>
                 );
               })}
@@ -567,10 +574,26 @@ export default function CheckoutPage() {
             <div style={{ height: '1px', background: LINE }} className="my-4" />
 
             <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between" style={{ color: INK_SOFT }}>
-                <span>Subtotal</span>
-                <span>{formatINR(subtotal)}</span>
-              </div>
+              {taxError ? (
+                <p role="alert" style={{ color: RUST }}>{taxError}</p>
+              ) : taxLoading || !taxBreakdown ? (
+                <p style={{ color: INK_SOFT }}>Loading tax breakdown…</p>
+              ) : (
+                <>
+                  <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                    <span>Product Amount (excluding tax)</span>
+                    <span>{formatINRPrecise(taxBreakdown.baseAmount)}</span>
+                  </div>
+                  <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                    <span>Tax Amount</span>
+                    <span>{formatINRPrecise(taxBreakdown.taxAmount)}</span>
+                  </div>
+                  <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                    <span>Product Total (including tax)</span>
+                    <span>{formatINRPrecise(subtotal)}</span>
+                  </div>
+                </>
+              )}
               {discount > 0 && (
                 <div className="flex justify-between" style={{ color: PURPLE }}>
                   <span>Discount{appliedCoupon ? ` (${appliedCoupon})` : ''}</span>
@@ -595,9 +618,9 @@ export default function CheckoutPage() {
             </div>
 
             <div className="flex justify-between mt-3 pt-3 text-base" style={{ borderTop: `1px solid ${LINE}` }}>
-              <span style={{ color: INK }}>Total</span>
+              <span style={{ color: INK }}>Grand Total</span>
               <span style={{ color: PURPLE, fontFamily: FONT_SERIF }}>
-                {deliverable && total !== null ? formatINR(total) : '—'}
+                {deliverable && total !== null ? formatINRPrecise(total) : '—'}
               </span>
             </div>
           </div>

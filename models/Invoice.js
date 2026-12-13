@@ -17,10 +17,23 @@ const InvoiceSchema = new mongoose.Schema(
         product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
         variantId: String,
         name: String, sku: String, image: String, color: String, size: String,
-        qty: Number, price: Number, details: String,
+        qty: Number, price: Number, basePrice: Number, taxAmount: Number,
+        taxType: { type: String, enum: ['percentage', 'fixed'], default: 'percentage' },
+        taxPercentage: Number, fixedTaxAmount: Number, details: String,
       },
     ],
     subtotal: Number,
+    taxBreakdown: {
+      baseAmount: { type: Number, default: 0 },
+      taxAmount: { type: Number, default: 0 },
+      inclusiveAmount: { type: Number, default: 0 }
+    },
+    taxSettingsSnapshot: {
+      enabled: { type: Boolean, default: false },
+      calculationType: { type: String, enum: ['percentage', 'fixed'], default: 'percentage' },
+      percentage: { type: Number, default: 0 },
+      fixedAmount: { type: Number, default: 0 }
+    },
     discount: { type: Number, default: 0 },
     couponCode: { type: String, default: '' },
     shippingFee: { type: Number, default: 0 },
@@ -31,5 +44,9 @@ const InvoiceSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+if (process.env.NODE_ENV !== 'production' && mongoose.models.Invoice) {
+  delete mongoose.models.Invoice;
+}
 
 export default mongoose.models.Invoice || mongoose.model('Invoice', InvoiceSchema);

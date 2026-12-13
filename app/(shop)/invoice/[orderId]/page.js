@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic';
 import { dbConnect } from '@/lib/mongodb';
 import Order from '@/models/Order';
 import Settings from '@/models/Settings';
-import { formatINR } from '@/lib/utils';
+import { formatINRPrecise } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 
 // Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
@@ -22,6 +22,11 @@ export default async function InvoicePage({ params }) {
   if (!order) {
     return <div className="p-10 text-center text-sm" style={{ color: INK_SOFT }}>Invoice not found.</div>;
   }
+  const taxBreakdown = order.taxBreakdown || {
+    baseAmount: order.subtotal || 0,
+    taxAmount: 0,
+    inclusiveAmount: order.subtotal || 0,
+  };
 
   return (
     <div className="max-w-2xl mx-auto p-8 sm:p-10" style={{ background: PAPER, color: INK }}>
@@ -70,9 +75,9 @@ export default async function InvoicePage({ params }) {
             <tr key={i} style={{ borderBottom: `1px solid ${LINE}` }}>
               <td className="py-2.5" style={{ color: INK }}>{item.name}</td>
               <td className="py-2.5" style={{ color: INK_SOFT }}>{item.color}/{item.size}</td>
-              <td className="py-2.5 text-right" style={{ color: INK_SOFT }}>{formatINR(item.price)}</td>
+              <td className="py-2.5 text-right" style={{ color: INK_SOFT }}>{formatINRPrecise(item.price)}</td>
               <td className="py-2.5 text-right" style={{ color: INK_SOFT }}>{item.qty}</td>
-              <td className="py-2.5 text-right" style={{ color: INK }}>{formatINR(item.price * item.qty)}</td>
+              <td className="py-2.5 text-right" style={{ color: INK }}>{formatINRPrecise(item.price * item.qty)}</td>
             </tr>
           ))}
         </tbody>
@@ -81,22 +86,28 @@ export default async function InvoicePage({ params }) {
       <div className="flex justify-end">
         <div className="w-56 text-sm space-y-1.5">
           <div className="flex justify-between" style={{ color: INK_SOFT }}>
-            <span>Subtotal</span><span>{formatINR(order.subtotal)}</span>
+            <span>Product Amount (excluding tax)</span><span>{formatINRPrecise(taxBreakdown.baseAmount)}</span>
+          </div>
+          <div className="flex justify-between" style={{ color: INK_SOFT }}>
+            <span>Tax Amount</span><span>{formatINRPrecise(taxBreakdown.taxAmount)}</span>
+          </div>
+          <div className="flex justify-between" style={{ color: INK_SOFT }}>
+            <span>Product Total (including tax)</span><span>{formatINRPrecise(order.subtotal)}</span>
           </div>
           {order.discount > 0 && (
             <div className="flex justify-between" style={{ color: PURPLE }}>
               <span>Discount {order.couponCode && `(${order.couponCode})`}</span>
-              <span>-{formatINR(order.discount)}</span>
+              <span>-{formatINRPrecise(order.discount)}</span>
             </div>
           )}
           <div className="flex justify-between" style={{ color: INK_SOFT }}>
-            <span>Shipping</span><span>{order.shippingFee === 0 ? 'Free' : formatINR(order.shippingFee)}</span>
+            <span>Shipping</span><span>{order.shippingFee === 0 ? 'Free' : formatINRPrecise(order.shippingFee)}</span>
           </div>
           <div
             className="flex justify-between text-base pt-2 mt-1 font-semibold"
             style={{ color: PURPLE, borderTop: `2px solid ${PEACH}`, fontFamily: FONT_SERIF }}
           >
-            <span>Total</span><span>{formatINR(order.total)}</span>
+            <span>Total</span><span>{formatINRPrecise(order.total)}</span>
           </div>
         </div>
       </div>

@@ -39,6 +39,10 @@ const SettingsSchema = new mongoose.Schema(
     whatsapp: { type: String },
     instagram: { type: String },
     address: { type: String },
+    taxEnabled: { type: Boolean, default: false },
+    taxCalculationType: { type: String, enum: ['percentage', 'fixed'], default: 'percentage' },
+    taxPercentage: { type: Number, default: 0 },
+    taxAmount: { type: Number, default: 0 },
 
     // Weight-based shipping. See lib/shipping.js, the only place this is calculated.
     // `shippingFee` is legacy and no longer read by the shipping calculator.
@@ -63,5 +67,9 @@ const SettingsSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+if (process.env.NODE_ENV !== 'production' && mongoose.models.Settings) {
+  delete mongoose.models.Settings;
+}
 
 export default mongoose.models.Settings || mongoose.model('Settings', SettingsSchema);

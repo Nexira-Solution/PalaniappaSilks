@@ -6,6 +6,7 @@ import { Plus, Pencil, Trash2, Printer, Search, X, ArrowLeft, Minus } from 'luci
 const INK = '#24052F', SOFT = '#6E5A7C', PURPLE = '#4B087A', GOLD = '#F7B900', LINE = '#D9B4E8', WASH = '#F6EAF9';
 
 const money = (n) => '₹' + (Number(n) || 0).toLocaleString('en-IN');
+const moneyPrecise = (n) => '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 const date = (d) => new Date(d).toLocaleDateString('en-IN');
 const inp = 'w-full min-w-0 rounded border bg-white px-3 py-2.5 text-sm outline-none focus:border-[#4B087A]';
 const btnMain = 'rounded px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50';
@@ -102,7 +103,11 @@ export default function AdminInvoicesPage() {
                   <span className="block truncate text-sm font-medium">{inv.invoiceNumber}</span>
                   <span className="block truncate text-xs" style={{ color: SOFT }}>{inv.customer?.name || '—'} · {date(inv.createdAt)}</span>
                 </span>
-                <span className="shrink-0 text-sm font-semibold">{money(inv.total)}</span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-sm font-semibold">{money(inv.total)}</span>
+                  <span className="block text-[11px]" style={{ color: SOFT }}>Products {moneyPrecise(inv.taxBreakdown?.baseAmount ?? inv.subtotal)} + tax {moneyPrecise(inv.taxBreakdown?.taxAmount || 0)}</span>
+                  <span className="block text-[11px]" style={{ color: SOFT }}>Product total {moneyPrecise(inv.subtotal)} · Shipping {moneyPrecise(inv.shippingFee || 0)}</span>
+                </span>
               </button>
             ))}
             {tab === 'invoices' && invoices.length === 0 && <p className="text-sm" style={{ color: SOFT }}>No invoices yet.</p>}
@@ -111,7 +116,11 @@ export default function AdminInvoicesPage() {
               <div key={o._id} className="rounded-lg border bg-white p-3 text-sm" style={{ borderColor: LINE }}>
                 <div className="flex justify-between gap-2">
                   <span className="truncate font-medium">{o.orderNumber}</span>
-                  <span className="shrink-0 font-semibold">{money(o.total)}</span>
+                  <span className="shrink-0 text-right">
+                    <span className="block font-semibold">{money(o.total)}</span>
+                    <span className="block text-[11px]" style={{ color: SOFT }}>Products {moneyPrecise(o.taxBreakdown?.baseAmount ?? o.subtotal)} + tax {moneyPrecise(o.taxBreakdown?.taxAmount || 0)}</span>
+                    <span className="block text-[11px]" style={{ color: SOFT }}>Product total {moneyPrecise(o.subtotal)} · Shipping {moneyPrecise(o.shippingFee || 0)}</span>
+                  </span>
                 </div>
                 <p className="text-xs" style={{ color: SOFT }}>
                   {o.customer?.name || '—'} · {date(o.createdAt)} · {o.paymentMethod?.toUpperCase()} / {o.paymentStatus}
@@ -153,6 +162,11 @@ export default function AdminInvoicesPage() {
 /* ═════════════════════════ Invoice view ═════════════════════════ */
 function InvoiceView({ inv, onEdit, onVoid }) {
   const a = inv.shippingAddress || {};
+  const taxBreakdown = inv.taxBreakdown || {
+    baseAmount: inv.subtotal || 0,
+    taxAmount: 0,
+    inclusiveAmount: inv.subtotal || 0,
+  };
   return (
     <div className="min-w-0">
       <div className="no-print mb-2 flex flex-wrap gap-2">
@@ -207,8 +221,8 @@ function InvoiceView({ inv, onEdit, onVoid }) {
                   </td>
                   <td>{i.color}</td><td>{i.size}</td>
                   <td className="text-right">{i.qty}</td>
-                  <td className="text-right">{money(i.price)}</td>
-                  <td className="text-right">{money(i.price * i.qty)}</td>
+                  <td className="text-right">{moneyPrecise(i.price)}</td>
+                  <td className="text-right">{moneyPrecise(i.price * i.qty)}</td>
                 </tr>
               ))}
             </tbody>
@@ -224,8 +238,8 @@ function InvoiceView({ inv, onEdit, onVoid }) {
                 <p className="font-medium">{i.name}</p>
                 {i.details && <p className="text-xs text-gray-500">{i.details}</p>}
                 <div className="mt-1 flex justify-between gap-2">
-                  <span>{[i.color, i.size].filter(Boolean).join(' / ')} · {i.qty} × {money(i.price)}</span>
-                  <span className="shrink-0 font-semibold">{money(i.price * i.qty)}</span>
+                  <span>{[i.color, i.size].filter(Boolean).join(' / ')} · {i.qty} × {moneyPrecise(i.price)}</span>
+                  <span className="shrink-0 font-semibold">{moneyPrecise(i.price * i.qty)}</span>
                 </div>
               </div>
             </div>
@@ -233,11 +247,13 @@ function InvoiceView({ inv, onEdit, onVoid }) {
         </div>
 
         <div className="ml-auto mt-4 w-full space-y-1 text-sm sm:w-64">
-          <Row label="Subtotal" value={money(inv.subtotal)} />
-          {inv.discount > 0 && <Row label={`Discount${inv.couponCode ? ` (${inv.couponCode})` : ''}`} value={'-' + money(inv.discount)} />}
-          {inv.shippingFee > 0 && <Row label="Shipping" value={money(inv.shippingFee)} />}
+          <Row label="Product Amount (excluding tax)" value={moneyPrecise(taxBreakdown.baseAmount)} />
+          <Row label="Tax Amount" value={moneyPrecise(taxBreakdown.taxAmount)} />
+          <Row label="Product Total (including tax)" value={moneyPrecise(inv.subtotal)} />
+          {inv.discount > 0 && <Row label={`Discount${inv.couponCode ? ` (${inv.couponCode})` : ''}`} value={'-' + moneyPrecise(inv.discount)} />}
+          {inv.shippingFee > 0 && <Row label="Shipping" value={moneyPrecise(inv.shippingFee)} />}
           <div className="flex justify-between border-t pt-1 text-base font-bold">
-            <span>Total</span><span>{money(inv.total)}</span>
+            <span>Total</span><span>{moneyPrecise(inv.total)}</span>
           </div>
         </div>
         {inv.notes && <p className="mt-4 text-sm text-gray-600">Note: {inv.notes}</p>}
@@ -264,6 +280,8 @@ function InvoiceForm({ initial, onSaved, onCancel }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState('');
+  const [taxQuote, setTaxQuote] = useState(initial?.taxBreakdown || null);
+  const [taxQuoteError, setTaxQuoteError] = useState('');
 
   // when editing: look up current stock of each line
   useEffect(() => {
@@ -302,8 +320,45 @@ function InvoiceForm({ initial, onSaved, onCancel }) {
   const subtotal = items.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 0), 0);
   const total = Math.max(0, subtotal - (Number(discount) || 0) + (Number(shippingFee) || 0));
 
+  useEffect(() => {
+    if (locked) {
+      setTaxQuote(initial.taxBreakdown || {
+        baseAmount: initial.subtotal || 0,
+        taxAmount: 0,
+        inclusiveAmount: initial.subtotal || 0,
+      });
+      setTaxQuoteError('');
+      return undefined;
+    }
+    if (!items.length) {
+      setTaxQuote({ baseAmount: 0, taxAmount: 0, inclusiveAmount: 0 });
+      setTaxQuoteError('');
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    setTaxQuote(null);
+    setTaxQuoteError('');
+    fetch('/api/tax/breakdown', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items.map((item) => ({ price: item.price, qty: item.qty })) }),
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not calculate tax breakdown');
+        setTaxQuote(data);
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') setTaxQuoteError(error.message || 'Could not calculate tax breakdown');
+      });
+    return () => controller.abort();
+  }, [items, initial, locked]);
+
   async function save(e) {
     e.preventDefault(); setErr('');
+    if (!taxQuote || taxQuoteError) return setErr(taxQuoteError || 'Tax breakdown is still being calculated');
     if (!customer.name?.trim()) return setErr('Customer name is required');
     if (!locked && lines.length === 0) return setErr('Add at least one product');
     if (!locked && lines.some((l) => !(Number(l.qty) >= 1))) return setErr('Every quantity must be 1 or more');
@@ -425,6 +480,19 @@ function InvoiceForm({ initial, onSaved, onCancel }) {
         </section>
 
         {/* Totals & payment */}
+        <section className="space-y-1 rounded border p-3 text-sm" style={{ borderColor: LINE }}>
+          {taxQuoteError ? (
+            <p className="text-red-600" role="alert">{taxQuoteError}</p>
+          ) : !taxQuote ? (
+            <p style={{ color: SOFT }}>Loading tax breakdown…</p>
+          ) : (
+            <>
+              <Row label="Product Amount (excluding tax)" value={moneyPrecise(taxQuote.baseAmount)} />
+              <Row label="Tax Amount" value={moneyPrecise(taxQuote.taxAmount)} />
+              <Row label="Product Total (including tax)" value={moneyPrecise(subtotal)} />
+            </>
+          )}
+        </section>
         <section className="grid gap-2 sm:grid-cols-2">
           <input className={inp} style={{ borderColor: LINE }} type="number" min="0" inputMode="decimal" placeholder="Discount (₹)" value={discount} onChange={(e) => setDiscount(e.target.value)} />
           <input className={inp} style={{ borderColor: LINE }} type="number" min="0" inputMode="decimal" placeholder="Shipping (₹)" value={shippingFee} onChange={(e) => setShippingFee(e.target.value)} />

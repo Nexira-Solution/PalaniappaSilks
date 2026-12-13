@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import toast from 'react-hot-toast';
 import { Package, Phone, Truck, Star, X, Loader2, ImagePlus, CheckCircle2 } from 'lucide-react';
-import { formatINR } from '@/lib/utils';
+import { formatINRPrecise } from '@/lib/utils';
 
 // Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
 const INK = '#24052F';          // primary text
@@ -302,11 +302,33 @@ export default function OrdersPage() {
                 })}
               </div>
 
-              <div className="flex items-center justify-between text-sm pt-3.5" style={{ borderTop: `1px solid ${LINE}` }}>
-                <span style={{ color: INK_SOFT }}>
+              <div className="pt-3.5 space-y-1.5 text-sm" style={{ borderTop: `1px solid ${LINE}` }}>
+                <p className="mb-2 text-xs" style={{ color: INK_SOFT }}>
                   {o.items.length} item{o.items.length > 1 ? 's' : ''}
-                </span>
-                <span className="font-semibold" style={{ color: PURPLE }}>{formatINR(o.total)}</span>
+                </p>
+                <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                  <span>Product Amount (excluding tax)</span>
+                  <span>{formatINRPrecise(o.taxBreakdown?.baseAmount ?? o.subtotal)}</span>
+                </div>
+                <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                  <span>Tax Amount</span>
+                  <span>{formatINRPrecise(o.taxBreakdown?.taxAmount || 0)}</span>
+                </div>
+                <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                  <span>Product Total (including tax)</span>
+                  <span>{formatINRPrecise(o.subtotal)}</span>
+                </div>
+                {o.discount > 0 && (
+                  <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                    <span>Discount</span><span>−{formatINRPrecise(o.discount)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between" style={{ color: INK_SOFT }}>
+                  <span>Shipping</span><span>{o.shippingFee ? formatINRPrecise(o.shippingFee) : 'Free'}</span>
+                </div>
+                <div className="flex justify-between border-t pt-2 font-semibold" style={{ color: PURPLE }}>
+                  <span>Grand Total</span><span>{formatINRPrecise(o.total)}</span>
+                </div>
               </div>
 
               {o.courier?.trackingId && (

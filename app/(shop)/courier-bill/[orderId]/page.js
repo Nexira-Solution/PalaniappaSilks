@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic';
 import { dbConnect } from '@/lib/mongodb';
 import Order from '@/models/Order';
 import Settings from '@/models/Settings';
-import { formatINR } from '@/lib/utils';
+import { formatINR, formatINRPrecise } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 
 // Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
@@ -73,8 +73,34 @@ export default async function CourierBillPage({ params }) {
 
       <div className="mt-5 pt-4 text-sm space-y-2" style={{ borderTop: `1px dashed ${LINE}` }}>
         <div className="flex justify-between">
+          <span style={{ color: INK_SOFT }}>Product Amount (excluding tax)</span>
+          <span style={{ color: INK }}>{formatINRPrecise(order.taxBreakdown?.baseAmount ?? order.subtotal)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span style={{ color: INK_SOFT }}>Tax Amount</span>
+          <span style={{ color: INK }}>{formatINRPrecise(order.taxBreakdown?.taxAmount || 0)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span style={{ color: INK_SOFT }}>Product Total (including tax)</span>
+          <span style={{ color: INK }}>{formatINRPrecise(order.subtotal)}</span>
+        </div>
+        {order.discount > 0 && (
+          <div className="flex justify-between">
+            <span style={{ color: INK_SOFT }}>Discount</span>
+            <span style={{ color: INK }}>−{formatINRPrecise(order.discount)}</span>
+          </div>
+        )}
+        <div className="flex justify-between">
+          <span style={{ color: INK_SOFT }}>Shipping</span>
+          <span style={{ color: INK }}>{order.shippingFee ? formatINRPrecise(order.shippingFee) : 'Free'}</span>
+        </div>
+        <div className="flex justify-between">
           <span style={{ color: INK_SOFT }}>Items</span>
           <span style={{ color: INK }}>{order.items.length}</span>
+        </div>
+        <div className="flex justify-between font-semibold">
+          <span style={{ color: INK_SOFT }}>Grand Total</span>
+          <span style={{ color: INK }}>{formatINRPrecise(order.total)}</span>
         </div>
         <div className="flex justify-between">
           <span style={{ color: INK_SOFT }}>Payment</span>
